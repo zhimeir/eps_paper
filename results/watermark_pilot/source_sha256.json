@@ -1,0 +1,15 @@
+{
+  "bandit/__init__.py": "62e8b98c3570044dfaf75e231c265d4c943bc9d3d7b200bfef5706d007dc7cfa",
+  "bandit/models.py": "b1b0dd55a38c5dc56e7eb6c7b9aa2978e9836cccd7daa7c918dfac09a70f336f",
+  "bandit/simulation.py": "f6ab1fade3bfcd0a9dafb784d12832d19efde67b2e1db155b76bd68e76a537c6",
+  "requirements.txt": "72b2cab5f5fe456860fb8701202a7dc75dc0aa4b584fb9f1586cabd2b9a29d4f",
+  "watermark/__init__.py": "0c46604d0719f93c1b8749f372610b506c1fb23b85bfeda226b26f01b5bf711d",
+  "watermark/accelerator.py": "3f02ee6e5e6425d40b68b1a8a84f47ec44536fcb2f85e112adedaf39812e7b42",
+  "watermark/core.py": "427a56650ecdcd80206f093b8a57ee5826e5a4886c5690452b8e457265c60898",
+  "watermark/download_model.py": "f086eb39d8e6f622207dac0891b92ff5fea936af56c3a68be8ed97b9895637f9",
+  "watermark/generate.py": "fcf038f638c8881b1c74e0237731e37ad6a750b212ee112dda1fdbdee014a6d8",
+  "watermark/prompts.json": "14d01647feb1b055207b77c346e72cb9a36e3a0d888146fe9cb63ea08a945ef3",
+  "watermark/requirements.txt": "58a2f0dd5cf0c5b09647439e13a47511a04e543802203623c8cf977975b365f7",
+  "watermark/run.py": "cedfe008228ac76db969187261200466e0fbf2d5ea6bce41753e26d242e1fd9c",
+  "watermark/validate.py": "c1dd803b2f8c02bc1fbade007d9b64afe179144d3ce9494799a05245f7dae170"
+}

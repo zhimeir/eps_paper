@@ -1,0 +1,101 @@
+{
+  "total_rows": 239695,
+  "malformed_or_duplicate_or_zero_rows": 0,
+  "duplicate_rows": 0,
+  "valid_galaxies": 239695,
+  "retained_at_min_votes": {
+    "20": 239679,
+    "30": 235818,
+    "40": 175300
+  },
+  "min_votes": 30,
+  "eligible_galaxies": 235818,
+  "usable_vote_distribution": {
+    "0": 16.0,
+    "0.01": 28.0,
+    "0.1": 35.0,
+    "0.25": 39.0,
+    "0.5": 43.0,
+    "0.75": 46.0,
+    "0.9": 50.0,
+    "0.99": 58.0,
+    "1": 79.0
+  },
+  "eligible_vote_distribution": {
+    "0": 30.0,
+    "0.01": 31.0,
+    "0.1": 36.0,
+    "0.25": 39.0,
+    "0.5": 43.0,
+    "0.75": 46.0,
+    "0.9": 50.0,
+    "0.99": 58.0,
+    "1": 79.0
+  },
+  "full_data_fraction_distribution": {
+    "0": 0.0,
+    "0.01": 0.0,
+    "0.1": 0.046511627906976744,
+    "0.25": 0.09090909090909091,
+    "0.5": 0.18604651162790697,
+    "0.75": 0.5,
+    "0.9": 0.8285714285714286,
+    "0.99": 1.0,
+    "1": 1.0
+  },
+  "alternative_fraction": 0.11071249862181852,
+  "fraction_above_0_8": 0.11071249862181852,
+  "vote_threshold": 0.8,
+  "raw_count_columns": [
+    "t01_smooth_or_features_a01_smooth_count",
+    "t01_smooth_or_features_a02_features_or_disk_count",
+    "t01_smooth_or_features_a03_star_or_artifact_count"
+  ],
+  "identifier_column": "dr7objid",
+  "total_count_mismatches": {
+    "total_classifications": 0
+  },
+  "fraction_checks": {
+    "t01_smooth_or_features_a01_smooth_fraction": {
+      "max_absolute_difference": 0.000500023365020752,
+      "fraction_within_rounding_0.00051": 1.0
+    },
+    "t01_smooth_or_features_a01_smooth_weighted_fraction": {
+      "max_absolute_difference": 0.10899999141693117,
+      "fraction_within_rounding_0.00051": 0.4693256012849663
+    },
+    "t01_smooth_or_features_a01_smooth_debiased": {
+      "max_absolute_difference": 0.8301666664580504,
+      "fraction_within_rounding_0.00051": 0.06505350549656856
+    },
+    "t01_smooth_or_features_a02_features_or_disk_fraction": {
+      "max_absolute_difference": 0.000500023365020752,
+      "fraction_within_rounding_0.00051": 1.0
+    },
+    "t01_smooth_or_features_a02_features_or_disk_weighted_fraction": {
+      "max_absolute_difference": 0.21463637460361829,
+      "fraction_within_rounding_0.00051": 0.4844406433175494
+    },
+    "t01_smooth_or_features_a02_features_or_disk_debiased": {
+      "max_absolute_difference": 0.9002195131487962,
+      "fraction_within_rounding_0.00051": 0.0655165940048812
+    },
+    "t01_smooth_or_features_a03_star_or_artifact_fraction": {
+      "max_absolute_difference": 0.000500023365020752,
+      "fraction_within_rounding_0.00051": 1.0
+    },
+    "t01_smooth_or_features_a03_star_or_artifact_weighted_fraction": {
+      "max_absolute_difference": 0.24572727202691813,
+      "fraction_within_rounding_0.00051": 0.541458937399612
+    },
+    "t01_smooth_or_features_a03_star_or_artifact_debiased": {
+      "max_absolute_difference": 0.9137419340831618,
+      "fraction_within_rounding_0.00051": 0.27374371597238156
+    }
+  },
+  "include_star_as_failure": true,
+  "dataset_sha256": "48b8cf496cc7c81676a1620a832292a297701892f24aeb587f6497018afd1fa7",
+  "experiment": "GZ2-calibrated semi-synthetic IID Bernoulli sampling with replacement",
+  "min_original_votes": 30,
+  "selection_rule": "uniform subset after metadata/sample-size filtering; no p-based enrichment"
+}

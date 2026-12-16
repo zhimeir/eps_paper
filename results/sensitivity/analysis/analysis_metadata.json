@@ -1,0 +1,56 @@
+{
+  "inputs": {
+    "0.05": "/Users/zren/GitHub/bandit_testing/repo/results/sensitivity/a0.05",
+    "0.1": "/Users/zren/GitHub/bandit_testing/repo/results/sensitivity/a0.1",
+    "0.2": "/Users/zren/GitHub/bandit_testing/repo/results/sensitivity/a0.2"
+  },
+  "scales": [
+    0.05,
+    0.1,
+    0.2
+  ],
+  "reference_a": 0.1,
+  "relative_multipliers": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "settings": [
+    "Gaussian (d=1)",
+    "Gaussian (d=5)",
+    "Student-t (d=1)",
+    "Student-t (d=5)"
+  ],
+  "constructions": [
+    "Oracle",
+    "Adaptive"
+  ],
+  "methods": [
+    "e-PS"
+  ],
+  "metrics": [
+    "TPR"
+  ],
+  "horizon": 15000,
+  "trials": 200,
+  "K": 50,
+  "alpha": 0.05,
+  "seed": 2026,
+  "truth_seed": 0,
+  "variance_s": 2.0,
+  "variance_c": 1.0,
+  "variance_delta": 0.1,
+  "variance_kappa": 0.0,
+  "intervals": "pointwise paired t intervals with 199 degrees of freedom",
+  "pairing": "trial index, matched truth and initial PRNG state within setting, construction and method",
+  "baseline_arrays_verified_equal": 88,
+  "engine_source_sha256": {
+    "main.py": "3a4da79a62b65153c31262b247ff7e90668297618c2a0ef5a58801d6b1d9dde8",
+    "bandit/experiment.py": "aae9145d999f086781fa59dd148831cd690c93e6c9126b4e93c36fd6f3ad0d62",
+    "bandit/simulation.py": "f6ab1fade3bfcd0a9dafb784d12832d19efde67b2e1db155b76bd68e76a537c6",
+    "bandit/models.py": "b1b0dd55a38c5dc56e7eb6c7b9aa2978e9836cccd7daa7c918dfac09a70f336f",
+    "bandit/fixed_horizon.py": "bfbb88f1ccdd67eb0ae3ceab00a121d3b179569c291d24324203b3ad15836b92",
+    "bandit/results.py": "682decc4f7d16a895cb7301f89e5d8a365c9ad493fdc3e909f2864c7aa2594c9",
+    "bandit/validation.py": "a0e071225fc1f1bf735e5357f037f31894b561973b13e5bc396e2d658a37d5da"
+  }
+}

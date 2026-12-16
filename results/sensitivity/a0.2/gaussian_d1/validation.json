@@ -1,0 +1,21 @@
+{
+  "Oracle_e-PS": {
+    "final_tpr": 0.995,
+    "final_fdr": 0.014095238095238095,
+    "max_capped_stopping_fdr": 0.015000000000000003,
+    "max_rejections": 7
+  },
+  "Adaptive_e-PS": {
+    "final_tpr": 0.845,
+    "final_fdr": 0.0125,
+    "max_capped_stopping_fdr": 0.01375,
+    "max_rejections": 6
+  },
+  "Fixed_BH": {
+    "final_tpr": 0.8240000000000001,
+    "final_fdr": 0.04095833333333333,
+    "max_fixed_budget_fdr": 0.04916666666666667,
+    "max_capped_stopping_fdr": 0.19333333333333333,
+    "max_rejections": 11
+  }
+}

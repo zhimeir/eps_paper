@@ -1,0 +1,57 @@
+{
+  "Oracle_e-PS": {
+    "final_tpr": 1.0,
+    "final_fdr": 0.016666666666666666,
+    "max_capped_stopping_fdr": 0.01666666666666666,
+    "max_rejections": 6
+  },
+  "Oracle_Greedy": {
+    "final_tpr": 1.0,
+    "final_fdr": 0.01,
+    "max_capped_stopping_fdr": 0.01,
+    "max_rejections": 6
+  },
+  "Oracle_Uniform": {
+    "final_tpr": 0.991,
+    "final_fdr": 0.011428571428571429,
+    "max_capped_stopping_fdr": 0.011666666666666665,
+    "max_rejections": 7
+  },
+  "Oracle_UCB": {
+    "final_tpr": 0.94,
+    "final_fdr": 0.013999999999999999,
+    "max_capped_stopping_fdr": 0.013999999999999997,
+    "max_rejections": 6
+  },
+  "Adaptive_e-PS": {
+    "final_tpr": 0.988,
+    "final_fdr": 0.014166666666666666,
+    "max_capped_stopping_fdr": 0.017000000000000005,
+    "max_rejections": 6
+  },
+  "Adaptive_Greedy": {
+    "final_tpr": 0.889,
+    "final_fdr": 0.013999999999999999,
+    "max_capped_stopping_fdr": 0.013999999999999999,
+    "max_rejections": 6
+  },
+  "Adaptive_Uniform": {
+    "final_tpr": 0.955,
+    "final_fdr": 0.012249999999999999,
+    "max_capped_stopping_fdr": 0.012249999999999999,
+    "max_rejections": 6
+  },
+  "Adaptive_UCB": {
+    "final_tpr": 0.8690000000000001,
+    "final_fdr": 0.011916666666666666,
+    "max_capped_stopping_fdr": 0.011916666666666666,
+    "max_rejections": 6
+  },
+  "Fixed_BH": {
+    "final_tpr": 0.996,
+    "final_fdr": 0.0415952380952381,
+    "max_fixed_budget_fdr": 0.04850000000000001,
+    "max_capped_stopping_fdr": 0.1769047619047619,
+    "max_rejections": 9
+  }
+}

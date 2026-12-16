@@ -1,0 +1,54 @@
+{
+  "experiment": "GZ2-calibrated semi-synthetic IID Bernoulli sampling with replacement",
+  "chronological_replay": false,
+  "hypotheses": 10000,
+  "true_alternatives": 1096,
+  "replications": 200,
+  "vote_threshold": 0.8,
+  "include_star_as_failure": true,
+  "betting_strategy": "smoothed",
+  "total_vote_budget": 5000000,
+  "maximum_checkpoint_mean_fdr": {
+    "e-PS": 1.0085792815538327e-05,
+    "Greedy": 0.0,
+    "Uniform": 2.6649314021750757e-05
+  },
+  "final_metrics": {
+    "e-PS": {
+      "method": "e-PS",
+      "budget_fraction": 1,
+      "requested_votes": 5000000,
+      "replications": 200,
+      "tpr": 0.9168293795620441,
+      "tpr_se": 0.00031066754245658815,
+      "fdr": 9.96016924351324e-06,
+      "fdr_se": 7.025188710135533e-06,
+      "actual_votes": 5000000.0,
+      "actual_votes_se": 0.0
+    },
+    "Greedy": {
+      "method": "Greedy",
+      "budget_fraction": 1,
+      "requested_votes": 5000000,
+      "replications": 200,
+      "tpr": 0.6526733576642337,
+      "tpr_se": 0.0008628061779319297,
+      "fdr": 0.0,
+      "fdr_se": 0.0,
+      "actual_votes": 5000000.0,
+      "actual_votes_se": 0.0
+    },
+    "Uniform": {
+      "method": "Uniform",
+      "budget_fraction": 1,
+      "requested_votes": 5000000,
+      "replications": 200,
+      "tpr": 0.7548038321167884,
+      "tpr_se": 0.00044074214444292246,
+      "fdr": 2.4134617607025922e-05,
+      "fdr_se": 1.1976481912700075e-05,
+      "actual_votes": 5000000.0,
+      "actual_votes_se": 0.0
+    }
+  }
+}

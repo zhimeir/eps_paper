@@ -1,0 +1,31 @@
+{
+  "caveat": "Empirical FDR is descriptive; repeated subsets share 2 fixed generated pools.",
+  "checks": {
+    "budget_accounting": true,
+    "ebh_consistency": true,
+    "evidence_prefix_sums": true,
+    "fingerprints": true,
+    "finite_streams": true,
+    "frozen_rejected_streams": true,
+    "holdout_variance": true,
+    "metrics": true,
+    "nested_rejections": true,
+    "pool_hashes": true,
+    "seeded_subsets": true,
+    "shared_subsets_without_replacement": true,
+    "source_hashes": true
+  },
+  "empirical_fdr_below_target": false,
+  "max_empirical_fdr_by_method": [
+    0.12499999999999994,
+    0.365,
+    0.12499999999999994
+  ],
+  "passed": true,
+  "repetitions": 200,
+  "replications_with_unspent_budget": [
+    0,
+    0,
+    0
+  ]
+}

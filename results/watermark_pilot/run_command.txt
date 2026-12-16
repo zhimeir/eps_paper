@@ -1,0 +1,5 @@
+# Run from repo/ with the two original OPT pilot pools (0 and 4).
+# The pilot overrides the 40,000-read default with 1,500 reads. Choose a fresh output directory for another rerun.
+.venv/bin/python -m watermark.run --data ../watermark/data/pilot --output results/watermark_pilot --allow-nonpaper-sizes --arms 16 --trials 200 --horizon 1500 --points 10 --workers 4
+.venv/bin/python -m watermark.validate results/watermark_pilot
+Rscript --vanilla watermark/plot_watermark.R results/watermark_pilot

@@ -1,0 +1,349 @@
+{
+  "families": [
+    "gaussian",
+    "student_t"
+  ],
+  "dimensions": [
+    1,
+    5
+  ],
+  "methods": [
+    "e-PS",
+    "Greedy",
+    "Uniform",
+    "UCB"
+  ],
+  "constructions": [
+    "Oracle",
+    "Adaptive"
+  ],
+  "arms": 50,
+  "trials": 200,
+  "horizon": 15000,
+  "points": 10,
+  "alpha": 0.05,
+  "seed": 2026,
+  "truth_seed": 0,
+  "nonnull_probability": 0.1,
+  "resample_truth": false,
+  "nonnull_arms": null,
+  "variance_s": 2.0,
+  "variance_c": 1.0,
+  "variance_delta": 0.1,
+  "variance_a": 0.1,
+  "diagnostics": true,
+  "output": "results/simulation/gaussian_d5",
+  "variance_multiplier": 0.04852813742385703,
+  "family": "gaussian",
+  "dimension": 5,
+  "K": 50,
+  "theta": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.12000000000000001,
+    0.0,
+    0.0,
+    0.0,
+    0.19999999999999998,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.54,
+    0.56,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.78,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "specified_alternative": [
+    0.02,
+    0.04,
+    0.06,
+    0.08,
+    0.1,
+    0.12000000000000001,
+    0.13999999999999999,
+    0.16,
+    0.18,
+    0.19999999999999998,
+    0.22,
+    0.24,
+    0.26,
+    0.28,
+    0.30000000000000004,
+    0.32,
+    0.34,
+    0.36000000000000004,
+    0.38,
+    0.4,
+    0.42000000000000004,
+    0.44,
+    0.46,
+    0.48000000000000004,
+    0.5,
+    0.52,
+    0.54,
+    0.56,
+    0.5800000000000001,
+    0.6,
+    0.62,
+    0.64,
+    0.66,
+    0.68,
+    0.7000000000000001,
+    0.7200000000000001,
+    0.74,
+    0.76,
+    0.78,
+    0.8,
+    0.8200000000000001,
+    0.8400000000000001,
+    0.86,
+    0.88,
+    0.9,
+    0.92,
+    0.9400000000000001,
+    0.9600000000000001,
+    0.98,
+    1.0
+  ],
+  "budgets": [
+    50,
+    94,
+    178,
+    335,
+    631,
+    1189,
+    2241,
+    4223,
+    7959,
+    15000
+  ],
+  "stopping_times": true,
+  "alternative_grid": "linspace(0.02, 1.00, K)",
+  "score_scale": "mean",
+  "variance_kappa": 0.0,
+  "variance_calibration": "Gaussian sub-Gaussian proxy",
+  "initial_pulls": {
+    "Oracle": 1,
+    "Adaptive": 5
+  },
+  "oracle_log_variance": [
+    0.002,
+    0.008,
+    0.018,
+    0.032,
+    0.05,
+    0.07200000000000002,
+    0.09799999999999999,
+    0.128,
+    0.16199999999999998,
+    0.19999999999999996,
+    0.24200000000000002,
+    0.288,
+    0.338,
+    0.39200000000000007,
+    0.4500000000000001,
+    0.512,
+    0.5780000000000001,
+    0.6480000000000001,
+    0.722,
+    0.8,
+    0.8820000000000001,
+    0.9680000000000001,
+    1.0580000000000003,
+    1.1520000000000004,
+    1.25,
+    1.352,
+    1.4580000000000002,
+    1.5680000000000003,
+    1.6820000000000004,
+    1.7999999999999998,
+    1.922,
+    2.048,
+    2.1780000000000004,
+    2.3120000000000003,
+    2.4500000000000006,
+    2.5920000000000005,
+    2.738,
+    2.888,
+    3.0420000000000003,
+    3.2,
+    3.3620000000000005,
+    3.5280000000000005,
+    3.698,
+    3.8720000000000003,
+    4.05,
+    4.232000000000001,
+    4.418,
+    4.608000000000001,
+    4.8020000000000005,
+    5.0
+  ],
+  "quadrature_error": 0.0,
+  "adaptive_estimator": "pooled_past_mean/mean_scale",
+  "mean_scale": 1.0,
+  "variance_proxy": "max(null,fitted-alternative) log-LR variance",
+  "fixed_horizon_baseline": {
+    "method": "BH",
+    "construction": "Fixed",
+    "sampling": "round_robin",
+    "test": "z",
+    "alternative": "greater",
+    "projection": "sum(X)/sqrt(d)",
+    "calibration": "exact",
+    "stopping_monitor": "every_pull",
+    "anytime_fdr_control": false,
+    "random_stream": {
+      "entropy": [
+        2026,
+        1,
+        5
+      ],
+      "spawn_key": [
+        8
+      ],
+      "pool_size": 4,
+      "n_children_spawned": 0
+    }
+  },
+  "numpy_version": "2.3.5",
+  "scipy_version": "1.18.1",
+  "random_streams": {
+    "Oracle_e-PS": {
+      "entropy": [
+        2026,
+        1,
+        5
+      ],
+      "spawn_key": [
+        0
+      ],
+      "pool_size": 4,
+      "n_children_spawned": 0
+    },
+    "Oracle_Greedy": {
+      "entropy": [
+        2026,
+        1,
+        5
+      ],
+      "spawn_key": [
+        1
+      ],
+      "pool_size": 4,
+      "n_children_spawned": 0
+    },
+    "Oracle_Uniform": {
+      "entropy": [
+        2026,
+        1,
+        5
+      ],
+      "spawn_key": [
+        2
+      ],
+      "pool_size": 4,
+      "n_children_spawned": 0
+    },
+    "Oracle_UCB": {
+      "entropy": [
+        2026,
+        1,
+        5
+      ],
+      "spawn_key": [
+        3
+      ],
+      "pool_size": 4,
+      "n_children_spawned": 0
+    },
+    "Adaptive_e-PS": {
+      "entropy": [
+        2026,
+        1,
+        5
+      ],
+      "spawn_key": [
+        4
+      ],
+      "pool_size": 4,
+      "n_children_spawned": 0
+    },
+    "Adaptive_Greedy": {
+      "entropy": [
+        2026,
+        1,
+        5
+      ],
+      "spawn_key": [
+        5
+      ],
+      "pool_size": 4,
+      "n_children_spawned": 0
+    },
+    "Adaptive_Uniform": {
+      "entropy": [
+        2026,
+        1,
+        5
+      ],
+      "spawn_key": [
+        6
+      ],
+      "pool_size": 4,
+      "n_children_spawned": 0
+    },
+    "Adaptive_UCB": {
+      "entropy": [
+        2026,
+        1,
+        5
+      ],
+      "spawn_key": [
+        7
+      ],
+      "pool_size": 4,
+      "n_children_spawned": 0
+    }
+  },
+  "sampling_variance": "stitched_loglog_max",
+  "variance_reference_a": 2.0606601717798214,
+  "effective_variance_a": 0.1,
+  "score_variance_formula": "variance_a * W/n^2 * (log(8*K*zeta(s)/delta) + s*log(1+log2(W/c))); W=max(V,c)",
+  "score_variance_calibration": "scaled stitched variance, kappa=0; multiplier is an empirical tuning parameter"
+}

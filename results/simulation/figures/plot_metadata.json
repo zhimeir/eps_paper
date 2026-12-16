@@ -1,0 +1,22 @@
+{
+  "R_version": "R version 4.6.0 (2026-04-24)",
+  "ggplot2_version": "4.0.3",
+  "font": "/System/Library/Fonts/Supplemental/Times New Roman.ttf",
+  "inputs": ["/Users/zren/GitHub/bandit_testing/repo/results/simulation/gaussian_d1", "/Users/zren/GitHub/bandit_testing/repo/results/simulation/gaussian_d5", "/Users/zren/GitHub/bandit_testing/repo/results/simulation/student_t_d1", "/Users/zren/GitHub/bandit_testing/repo/results/simulation/student_t_d5"],
+  "labels": ["Gaussian (d=1)", "Gaussian (d=5)", "Student-t (d=1)", "Student-t (d=5)"],
+  "selection": "all",
+  "constructions": ["Oracle", "Adaptive"],
+  "separate_constructions": true,
+  "comparison": false,
+  "separate_ucb_comparison": true,
+  "png_exported": false,
+  "curves": ["e-PS", "Greedy", "Uniform", "UCB"],
+  "log_x": false,
+  "pdf_exported": true,
+  "palette": {
+    "e-PS": "#1c84c6",
+    "Greedy": "#77AD78",
+    "Uniform": "#ed5565",
+    "UCB": "#8064A2"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "checkpoints_checked": 9000,
+  "policy_files_checked": 600,
+  "endpoint_evidence_reconstructions": 3,
+  "hypotheses": 10000,
+  "source_provenance": {
+    "snapshot": 9
+  }
+}

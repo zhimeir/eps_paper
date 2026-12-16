@@ -1,0 +1,92 @@
+[
+  {
+    "page": 1,
+    "group": "Oracle e-values: e-PS, Greedy and Uniform",
+    "title": "TPR and FDR versus sample size",
+    "source": "results/simulation/figures/oracle_tpr_fdr_sample_size.pdf"
+  },
+  {
+    "page": 2,
+    "group": "Oracle e-values: e-PS, Greedy and Uniform",
+    "title": "Capped sample size at rejection targets",
+    "source": "results/simulation/figures/oracle_stopping_times.pdf"
+  },
+  {
+    "page": 3,
+    "group": "Oracle e-values: e-PS, Greedy and Uniform",
+    "title": "FDR at capped discovery stopping times",
+    "source": "results/simulation/figures/oracle_stopping_fdr.pdf"
+  },
+  {
+    "page": 4,
+    "group": "Adaptive e-values: e-PS, Greedy and Uniform",
+    "title": "TPR and FDR versus sample size",
+    "source": "results/simulation/figures/adaptive_tpr_fdr_sample_size.pdf"
+  },
+  {
+    "page": 5,
+    "group": "Adaptive e-values: e-PS, Greedy and Uniform",
+    "title": "Capped sample size at rejection targets",
+    "source": "results/simulation/figures/adaptive_stopping_times.pdf"
+  },
+  {
+    "page": 6,
+    "group": "Adaptive e-values: e-PS, Greedy and Uniform",
+    "title": "FDR at capped discovery stopping times",
+    "source": "results/simulation/figures/adaptive_stopping_fdr.pdf"
+  },
+  {
+    "page": 7,
+    "group": "Oracle e-values: e-PS versus UCB",
+    "title": "TPR and FDR versus sample size",
+    "source": "results/simulation/figures/oracle_tpr_fdr_sample_size_ucb_comparison.pdf"
+  },
+  {
+    "page": 8,
+    "group": "Oracle e-values: e-PS versus UCB",
+    "title": "Capped sample size at rejection targets",
+    "source": "results/simulation/figures/oracle_stopping_times_ucb_comparison.pdf"
+  },
+  {
+    "page": 9,
+    "group": "Oracle e-values: e-PS versus UCB",
+    "title": "FDR at capped discovery stopping times",
+    "source": "results/simulation/figures/oracle_stopping_fdr_ucb_comparison.pdf"
+  },
+  {
+    "page": 10,
+    "group": "Adaptive e-values: e-PS versus UCB",
+    "title": "TPR and FDR versus sample size",
+    "source": "results/simulation/figures/adaptive_tpr_fdr_sample_size_ucb_comparison.pdf"
+  },
+  {
+    "page": 11,
+    "group": "Adaptive e-values: e-PS versus UCB",
+    "title": "Capped sample size at rejection targets",
+    "source": "results/simulation/figures/adaptive_stopping_times_ucb_comparison.pdf"
+  },
+  {
+    "page": 12,
+    "group": "Adaptive e-values: e-PS versus UCB",
+    "title": "FDR at capped discovery stopping times",
+    "source": "results/simulation/figures/adaptive_stopping_fdr_ucb_comparison.pdf"
+  },
+  {
+    "page": 13,
+    "group": "Oracle e-PS, Adaptive e-PS and fixed-horizon BH",
+    "title": "TPR and FDR versus sample size",
+    "source": "results/simulation/comparison/comparison_tpr_fdr_sample_size.pdf"
+  },
+  {
+    "page": 14,
+    "group": "Oracle e-PS, Adaptive e-PS and fixed-horizon BH",
+    "title": "Capped sample size at rejection targets",
+    "source": "results/simulation/comparison/comparison_stopping_times.pdf"
+  },
+  {
+    "page": 15,
+    "group": "Oracle e-PS, Adaptive e-PS and fixed-horizon BH",
+    "title": "FDR at capped discovery stopping times",
+    "source": "results/simulation/comparison/comparison_stopping_fdr.pdf"
+  }
+]

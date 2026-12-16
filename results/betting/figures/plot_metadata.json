@@ -1,0 +1,7 @@
+{
+  "inputs": "/Users/zren/GitHub/bandit_testing/repo/results/betting/gaussian_d1",
+  "layout": "four panels in one row",
+  "curves": ["e-PS", "Greedy", "Uniform"],
+  "png_exported": false,
+  "pdf_exported": true
+}

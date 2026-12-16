@@ -1,0 +1,19 @@
+{
+  "theme_source": "/Users/zren/GitHub/bandit_testing/repo/plot.R",
+  "font": "/System/Library/Fonts/Supplemental/Times New Roman.ttf",
+  "palette": {
+    "e-PS": "#1c84c6",
+    "Greedy": "#77AD78",
+    "Uniform": "#ed5565"
+  },
+  "uncertainty": "pointwise mean +/- 1.96 replication standard errors",
+  "replications": 200,
+  "caption_exported": false,
+  "include_bh": false,
+  "sample_size_scale": "linear",
+  "performance_scale": "linear",
+  "zero_display_floor": {},
+  "panels": ["TPR", "FDR"],
+  "png_exported": true,
+  "pdf_exported": true
+}

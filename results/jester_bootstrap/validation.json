@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "replications": 200,
+  "policies": [
+    "e-PS",
+    "Greedy",
+    "Uniform"
+  ],
+  "checkpoints": 11,
+  "source_snapshot_hashes_verified": true,
+  "ebh_matches_every_saved_checkpoint": true,
+  "rejections_nested": true,
+  "rejected_evidence_frozen": true,
+  "budgets_accounted_for": true,
+  "tpp_fdp_recomputed": true,
+  "bootstrap": true,
+  "population_nonnull_count": 22,
+  "population_ratings": 1761439,
+  "shared_evidence_at_matching_counts_verified": true,
+  "summary_means_and_mc_standard_errors_verified": true,
+  "max_mean_fdr": {
+    "e-PS": 0.0,
+    "Greedy": 0.0,
+    "Uniform": 0.0
+  },
+  "mean_fdr_below_target_at_all_checkpoints": true
+}

@@ -1,0 +1,33 @@
+{
+  "Betting_e-PS": {
+    "final_tpr": 0.747,
+    "final_fdr": 0.0038333333333333336,
+    "max_capped_stopping_fdr": 0.006666666666666666,
+    "max_rejections": 6
+  },
+  "Betting_Greedy": {
+    "final_tpr": 0.30300000000000005,
+    "final_fdr": 0.00375,
+    "max_capped_stopping_fdr": 0.01,
+    "max_rejections": 5
+  },
+  "Betting_Uniform": {
+    "final_tpr": 0.5779999999999998,
+    "final_fdr": 0.005166666666666666,
+    "max_capped_stopping_fdr": 0.0175,
+    "max_rejections": 5
+  },
+  "Betting_UCB": {
+    "final_tpr": 0.424,
+    "final_fdr": 0.010833333333333332,
+    "max_capped_stopping_fdr": 0.015,
+    "max_rejections": 5
+  },
+  "Fixed_BH": {
+    "final_tpr": 0.8240000000000001,
+    "final_fdr": 0.04095833333333333,
+    "max_fixed_budget_fdr": 0.04916666666666667,
+    "max_capped_stopping_fdr": 0.19333333333333333,
+    "max_rejections": 11
+  }
+}

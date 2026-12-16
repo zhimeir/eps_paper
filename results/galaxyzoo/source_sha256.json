@@ -1,0 +1,11 @@
+{
+  "galaxyzoo/run_galaxy_zoo_iid.py": "3850628baab90e7ea4145228e20b9e6b9040c86a3e5ad701229cb7edf87a6c3d",
+  "galaxyzoo/galaxy_zoo_iid_experiment.py": "e3e41443e6416f12a69295f77706b21ad4f2a4965de4ef031425b2a8f7e9a351",
+  "galaxyzoo/galaxy_zoo_iid_analysis.py": "5691abb124d3c1e35767dfbd00e9a7f48d340023b0386a66b0d69774a6b7a24a",
+  "galaxyzoo/statistics.py": "f5eaf54fd334fec2f36a8a676f419c63cd944e6975d4b897028e51d0eab60256",
+  "galaxyzoo/bernoulli_eprocess.py": "4d86c59ff63d3bb550fe49fb593f0d132d52121601befddcb8fb94efb794995d",
+  "galaxyzoo/galaxy_zoo_data.py": "45f6204937005bc60ca669ebd24c1a85d3a9f165f1085eb84c9529a87d1563bf",
+  "bandit/batched_sampler.py": "b15dae731b95f145f8048cb9bc16ff0bf34113875943c91bf7b9657e39f277f1",
+  "bandit/simulation.py": "a7b3eb5613623b97b65ce16b333f1c10e401d4e6e2bf8b14485038e3b7f7d11d",
+  "bandit/results.py": "682decc4f7d16a895cb7301f89e5d8a365c9ad493fdc3e909f2864c7aa2594c9"
+}
