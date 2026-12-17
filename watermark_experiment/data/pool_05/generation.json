@@ -1,0 +1,75 @@
+{
+  "config": {
+    "alpha": 0.1,
+    "arms": 500,
+    "budget": 30000,
+    "checkpoints": [
+      10000,
+      20000,
+      30000
+    ],
+    "lambda": 0.25,
+    "max_tokens": 1200,
+    "min_tokens": 200,
+    "model": "facebook/opt-1.3b",
+    "pools": 5,
+    "power_targets": [
+      0.8,
+      0.9
+    ],
+    "profile": "paper",
+    "prompt_count": 20,
+    "prompts": [
+      "Write a short story about a lighthouse keeper who discovers something strange in the fog.",
+      "Explain how photosynthesis works in plants, step by step.",
+      "Imagine a city built entirely on the back of a giant tortoise, and describe a day there.",
+      "List the planets of the solar system in order from the sun, with one fact about each.",
+      "Compose a poem about the colors of an autumn forest at dusk.",
+      "Summarize the causes of World War I in a few paragraphs.",
+      "Tell me a tall tale about a chef who cooks meals from dreams.",
+      "Define the term 'machine learning' and contrast it with traditional programming.",
+      "Describe the inner monologue of a robot encountering snow for the first time.",
+      "Describe the water cycle: evaporation, condensation, precipitation, and collection.",
+      "Continue this diary entry. I woke up to the sound of a piano playing in the empty station.",
+      "How does a mechanical clock keep time? Explain the function of its main parts.",
+      "Write a letter from a botanist who has arrived on an uncharted island.",
+      "Explain the difference between a lunar eclipse and a solar eclipse.",
+      "Invent a folktale about a village that traded memories for rain.",
+      "Give detailed instructions for making a loaf of bread from flour, water, yeast and salt.",
+      "Two strangers share the last train of the evening. Write their conversation.",
+      "Describe the rules of chess and explain how each piece moves.",
+      "Write the opening scene of a mystery set in a museum after closing time.",
+      "Describe the stages of the life cycle of a butterfly in chronological order."
+    ],
+    "rejection_targets": [
+      25,
+      50,
+      75
+    ],
+    "repetitions": 100,
+    "revision": "3f5c25d0bc631cb57ac65913f76e22c2dfb61d62",
+    "seed": 630014,
+    "temperatures": [
+      0.5,
+      0.575,
+      0.65,
+      0.725,
+      0.8
+    ],
+    "unmarked": 8,
+    "variance_multiplier": 1.1,
+    "warmup": 1,
+    "watermarked": 2
+  },
+  "pool": 5,
+  "runtime": {
+    "cuda": "12.8",
+    "device": "cuda",
+    "dtype": "torch.float16",
+    "hardware": "NVIDIA B200",
+    "numpy": "1.26.4",
+    "python": "3.11.11",
+    "torch": "2.7.1+cu128",
+    "transformers": "4.49.0"
+  }
+}

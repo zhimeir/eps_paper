@@ -1,0 +1,7 @@
+method,target_TPR,reached,first_budget
+e-PS,0.8,1,6994
+e-PS,0.9,1,12639
+Greedy,0.8,1,8630
+Greedy,0.9,1,14649
+Uniform,0.8,1,16745
+Uniform,0.9,1,26222

@@ -1,0 +1,23 @@
+{
+  "profile": "paper",
+  "model": "facebook/opt-1.3b",
+  "revision": "3f5c25d0bc631cb57ac65913f76e22c2dfb61d62",
+  "seed": 630014,
+  "prompt_count": 20,
+  "temperatures": [0.5, 0.575, 0.65, 0.725, 0.8],
+  "watermarked": 2,
+  "unmarked": 8,
+  "min_tokens": 200,
+  "max_tokens": 1200,
+  "pools": 5,
+  "repetitions": 100,
+  "arms": 500,
+  "alpha": 0.1,
+  "lambda": 0.25,
+  "variance_multiplier": 1.1,
+  "warmup": 1,
+  "budget": 30000,
+  "checkpoints": [10000, 20000, 30000],
+  "rejection_targets": [25, 50, 75],
+  "power_targets": [0.8, 0.9]
+}
