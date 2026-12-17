@@ -1,5 +1,6 @@
 """Policy, stopping-time and e-process checks."""
 import unittest
+from unittest.mock import patch
 import numpy as np
 from bandit.models import LikelihoodModel
 from bandit.simulation import (ebh, log_increment, simulate, METHODS, CONSTRUCTIONS,
@@ -80,21 +81,49 @@ class SimulationTests(unittest.TestCase):
             for dimension in (1, 5):
                 for construction, pulls in (('Oracle', 1), ('Adaptive', 5)):
                     for method in METHODS:
-                        # Tiny alpha prevents rejection during initialization.
-                        result = simulate(np.zeros(3), np.array([3 * pulls]), 8, 1e-100,
+                        result = simulate(np.zeros(3), np.array([3 * pulls]), 8, .05,
                                           method, construction, 123, audit=True,
                                           model=LikelihoodModel(family, dimension))
                         np.testing.assert_array_equal(result['pulls'], np.full((8, 3), pulls))
                         self.assertTrue(np.any(result['log_e'] != 0))
 
 
-    def test_initialization_freezes_early_rejections(self):
+    def test_first_rejections_at_end_of_full_rounds(self):
         for method in METHODS:
-            for construction, pulls in (('Oracle', 1), ('Adaptive', 2), ('Betting', 1)):
-                result = simulate(np.full(3, 1000.), np.array([15]), 8, .05,
-                                  method, construction, 123, audit=True)
+            for construction, pulls in (('Oracle', 1), ('Adaptive', 5), ('Betting', 1)):
+                end = 3 * pulls
+                result = simulate(np.full(3, 1000.), np.array([end - 1, end, end + 1]),
+                                  8, .05, method, construction, 123, audit=True, stopping_times=True)
                 np.testing.assert_array_equal(result['pulls'], np.full((8, 3), pulls))
-                self.assertTrue(result['rejected'].all())
+                np.testing.assert_array_equal(result['tpp'], np.tile([0., 1., 1.], (8, 1)))
+                np.testing.assert_array_equal(result['hit_time'], end)
+                np.testing.assert_array_equal(result['hit_fdp'], 0.)
+
+    def test_first_test_includes_earlier_arms_even_if_last_increment_is_negative(self):
+        # Arm 0 crosses first. The final arm loses evidence, so relying on
+        # the single-pull shortcut at t=K would skip the entire first test.
+        values = [1000., -1., -1.]
+        with patch.object(LikelihoodModel, 'sample', side_effect=[np.array([[x]]) for x in values]):
+            result = simulate(np.array([.02, 0.]), np.array([1, 2, 3]), 1, .05,
+                              'Greedy', 'Oracle', 123, audit=True, stopping_times=True)
+        np.testing.assert_array_equal(result['hit_time'][:, 0], 2)
+        np.testing.assert_array_equal(result['tpp'], [[0., 1., 1.]])
+        np.testing.assert_array_equal(result['pulls'], [[1, 2]])
+
+    def test_transient_crossing_during_adaptive_warmup_is_not_frozen(self):
+        # Arm 0's second log increment is 8, above log(2/.05). It falls
+        # below threshold on the next round. Arm 1 stays neutral.
+        values = [4., 0., 4., 0., -4., 0., 0., 0., 0., 0.]
+        with patch.object(LikelihoodModel, 'sample', side_effect=[np.array([[x]]) for x in values]):
+            result = simulate(np.zeros(2), np.array([3, 9, 10]), 1, .05,
+                              'e-PS', 'Adaptive', 123, audit=True, diagnostics=True,
+                              stopping_times=True)
+        np.testing.assert_array_equal(result['second_pull_time'], [[3, 4]])
+        np.testing.assert_array_equal(result['second_log_e'], [[8., 0.]])
+        np.testing.assert_array_equal(result['pulls'], [[5, 5]])
+        np.testing.assert_array_equal(result['fdp'], 0.)
+        self.assertFalse(result['rejected'].any())
+        self.assertTrue(np.isnan(result['hit_time']).all())
 
 
     def test_likelihood_variance_accumulation(self):

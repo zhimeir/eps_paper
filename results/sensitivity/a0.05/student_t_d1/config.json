@@ -29,7 +29,7 @@
   "variance_delta": 0.1,
   "variance_a": 0.05,
   "diagnostics": false,
-  "output": "/Users/zren/GitHub/bandit_testing/repo/results/sensitivity/a0.05/student_t_d1",
+  "output": "/Users/zren/GitHub/eps_paper/results/sensitivity/a0.05/student_t_d1",
   "variance_multiplier": 0.024264068711928516,
   "family": "student_t",
   "dimension": 1,
@@ -158,6 +158,10 @@
   "initial_pulls": {
     "Oracle": 1,
     "Adaptive": 5
+  },
+  "first_ebh_pull": {
+    "Oracle": 50,
+    "Adaptive": 250
   },
   "oracle_log_variance": [
     0.00036815652811385106,

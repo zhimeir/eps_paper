@@ -72,11 +72,14 @@ def simulate_reference(increments, lengths, truth, variance, budgets, alpha,
                        method, uniforms, normals):
     """No recycling: after exhaustion a stream keeps its e-value but is ineligible.
 
-    Budgets count actual token reads, including one initial read per stream.
+    Budgets include one round-robin evaluation read per stream, but exclude
+    calibration. The first e-BH step uses the entire warm-up at read K.
     The returned actual_reads records early exhaustion of every eligible stream.
     Rejected streams are frozen but still participate in the full e-BH step-up.
     """
     k = len(lengths)
+    if np.any(lengths < 1):
+        raise ValueError('Warm-up requires an evaluation token from each stream')
     counts = np.zeros(k, dtype=np.int64)
     wealth = np.zeros(k)
     rejected = np.zeros(k, dtype=bool)
@@ -87,7 +90,7 @@ def simulate_reference(increments, lengths, truth, variance, budgets, alpha,
         eligible = ~rejected & (counts < lengths)
         arm = -1
         if eligible.any():
-            if t <= k and eligible[t - 1]:
+            if t <= k:
                 arm = t - 1
             elif method == 2:
                 candidates = np.flatnonzero(eligible)
@@ -104,9 +107,10 @@ def simulate_reference(increments, lengths, truth, variance, budgets, alpha,
             wealth[arm] += increments[arm, counts[arm]]
             counts[arm] += 1
             reads += 1
-            updated = ebh(wealth, alpha)
-            assert np.all(~rejected | updated)
-            rejected = updated
+            if t >= k:
+                updated = ebh(wealth, alpha)
+                assert np.all(~rejected | updated)
+                rejected = updated
         trace.append(arm)
         if t == budgets[checkpoint]:
             discoveries = rejected.sum()

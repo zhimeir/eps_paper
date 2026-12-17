@@ -24,9 +24,9 @@
     "max_rejections": 7
   },
   "Adaptive_e-PS": {
-    "final_tpr": 0.843,
-    "final_fdr": 0.012166666666666668,
-    "max_capped_stopping_fdr": 0.01375,
+    "final_tpr": 0.8440000000000001,
+    "final_fdr": 0.008416666666666666,
+    "max_capped_stopping_fdr": 0.01125,
     "max_rejections": 6
   },
   "Adaptive_Greedy": {
@@ -36,15 +36,15 @@
     "max_rejections": 6
   },
   "Adaptive_Uniform": {
-    "final_tpr": 0.6769999999999999,
-    "final_fdr": 0.009000000000000001,
-    "max_capped_stopping_fdr": 0.015,
+    "final_tpr": 0.6809999999999999,
+    "final_fdr": 0.0095,
+    "max_capped_stopping_fdr": 0.0095,
     "max_rejections": 5
   },
   "Adaptive_UCB": {
-    "final_tpr": 0.7339999999999999,
-    "final_fdr": 0.01525,
-    "max_capped_stopping_fdr": 0.01525,
+    "final_tpr": 0.733,
+    "final_fdr": 0.014249999999999999,
+    "max_capped_stopping_fdr": 0.014249999999999999,
     "max_rejections": 6
   },
   "Fixed_BH": {

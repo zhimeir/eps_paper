@@ -19,7 +19,14 @@ def validate_saved_trial_arrays(arrays, config):
         truth = np.broadcast_to(nonnull, rejected.shape)
         assert np.all(np.diff(reached.astype(int), axis=1) <= 0)
         assert np.all(np.diff(arrays[prefix+'capped_time'], axis=1) >= 0)
-        assert np.all((h[reached] >= 1) & (h[reached] <= config['horizon']))
+        # Archived runs tested during initialization and omit first_ebh_pull.
+        first_test = 1
+        if 'first_ebh_pull' in config:
+            first_test = config['first_ebh_pull'][construction]
+            rounds = config['initial_pulls'][construction]
+            assert first_test == config['K'] * rounds
+            assert np.all(arrays[prefix+'pulls'] >= rounds)
+        assert np.all((h[reached] >= first_test) & (h[reached] <= config['horizon']))
         np.testing.assert_array_equal(np.isfinite(f), reached)
         np.testing.assert_array_equal(reached.sum(1), rejected.sum(1))
         np.testing.assert_array_equal(rejected, ebh(arrays[prefix+'log_e'], config['alpha']))

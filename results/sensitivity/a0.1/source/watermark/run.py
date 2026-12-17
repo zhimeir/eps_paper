@@ -137,13 +137,16 @@ def run(args):
                   generation=json.loads(source.read_text()),
                   truth='generation watermark labels; used only for evaluation',
                   calibration='first holdout tokens of each stream; ddof=1 log-increment variance times multiplier',
-                  initialization='one evaluation token per stream, included in read budget',
+                  initialization='one evaluation token per stream in round-robin order. '
+                                 'The read budget includes warm-up and excludes calibration.',
+                  first_ebh_pull=args.arms,
                   sampling='without-replacement subsets; sequential token reads, finite streams, no recycling',
                   epsilon_ps='N(log_e/n, G), G=a*W/n^2 * (log(8*K*(pi^2/6)/delta) + 2*log(1+log2(W)))',
                   exploration_variance=dict(s=2, a=.1, c=1., delta=.1, intrinsic_time='max(V,1)',
                                             proxy='V=n times held-out per-token log-increment variance'),
                   greedy='largest current log_e; random ties',
-                  ebh='full step-up after every token; rejected wealth frozen and retained in e-BH',
+                  ebh='first full step-up at read K and after each subsequent evaluation read. '
+                      'Rejected wealth stays frozen and participates in e-BH.',
                   horizon_source='40,000, inferred from watermark figure endpoint; exact budgets unpublished',
                   numpy=np.__version__, numba=numba.__version__)
     fingerprint = hashlib.sha256(json.dumps(dict(config=config, sources=sources), sort_keys=True).encode()).hexdigest()

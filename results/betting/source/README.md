@@ -1,8 +1,7 @@
 # Bandit multiple testing reproduction
 
-Standalone code for Gaussian and noncentral Student-t simulations, Galaxy Zoo
-IID votes, Jester ratings, and OPT watermark detection. The code includes e-PS,
-Greedy, Uniform, UCB, e-BH, fixed-budget BH comparisons, and R figures.
+This repository contains the code to reproduce the numerical 
+results in the paper [*Sample-Efficient Multiple Testing with Adaptive Data Collection*](https://arxiv.org/abs/2609.26651).
 
 ## Install
 
@@ -13,12 +12,6 @@ updates pip, and installs the exact versions:
 ```sh
 python3.12 setup_env.py
 ```
-
-If `python3.12` is not on your PATH, invoke `setup_env.py` with the full path
-to a Python 3.12 interpreter. System `python3` on macOS may be Python 3.9;
-upgrading pip does not make that interpreter compatible. Setup refuses an
-existing environment created with another Python version. Move that environment
-aside and rerun setup with Python 3.12.
 
 The plotting packages are ggplot2 4.0.3, jsonlite 2.0.0, ragg 1.5.2,
 showtext 0.9.8, sysfonts 0.8.9, and systemfonts 1.3.2. Install these versions
@@ -39,7 +32,7 @@ Choose a fresh `--output` directory if you already have a completed run.
 
 ```sh
 # Section 6, all four settings with Oracle and Adaptive e-processes, UCB and BH.
-.venv/bin/python reproduce.py simulation --output results/simulation_8k_500
+.venv/bin/python reproduce.py simulation --output results/simulation
 
 # Variance-multiplier sensitivity across all four simulation settings.
 .venv/bin/python reproduce.py sensitivity --output results/sensitivity
@@ -47,56 +40,38 @@ Choose a fresh `--output` directory if you already have a completed run.
 # Betting e-processes for univariate Gaussian observations.
 .venv/bin/python reproduce.py betting --output results/betting
 
-# Galaxy Zoo with the Hart release raw-count catalog.
-.venv/bin/python reproduce.py galaxyzoo --data data/gz2_hart16.csv.gz --output results/galaxyzoo_8k_200
+# Galaxy Zoo dataset.
+.venv/bin/python reproduce.py galaxyzoo --data data/gz2_hart16.csv.gz --output results/galaxyzoo
 
-# Jester bootstrap using all ratings for each joke.
-.venv/bin/python reproduce.py jester --data data/jester_ratings.csv --output results/jester_bootstrap_8k_200
+# Jester dataset.
+.venv/bin/python reproduce.py jester --data data/jester_ratings.csv --output results/jester_bootstrap
 ```
 
 Each command runs the experiment, validates its saved states, and creates its
-figures. Section 6 runs 500 trials per setting and saves second-pull diagnostics
-and accumulated variance. The other experiments default to 200 trials. Use
-`--trials` to override the count. Watermark divides the total evenly across
-five pools. Galaxy Zoo, Jester, and watermark can resume interrupted runs when
-the configuration, inputs, and source fingerprints match. Keep each run’s
-`source/` snapshot with its results for validation.
-
-For watermark generation, install the additional requirements and download the
-pinned OPT-1.3B model. Choose the generation device explicitly:
-
-```sh
-.venv/bin/python -m pip install -r watermark/requirements.txt
-.venv/bin/python -m watermark.download_model
-.venv/bin/python -m watermark.generate --device cuda --output data/watermark
-.venv/bin/python reproduce.py watermark --data data/watermark --output results/watermark
-```
-
-Generation also accepts explicit `--device mps` or `--device cpu`. The default
-model revision is `3f5c25d0bc631cb57ac65913f76e22c2dfb61d62`; the 20 generation
-prompts are in `watermark/prompts.json`. Models, raw data, and generated pools
-are external inputs and are excluded from the repository.
+figures. All experiments default to 200 trials per setting. Use `--trials` to
+override the count. Section 6 saves second-pull diagnostics and accumulated
+variance. 
 
 ## Inputs and settings
 
 | Experiment | Settings |
 |---|---|
-| Simulation | K=50, 500 trials, 15,000 pulls, alpha=0.05, Gaussian and Student-t, d=1 and 5, Oracle and Adaptive |
+| Simulation | K=50, 200 trials, 15,000 pulls, alpha=0.05, Gaussian and Student-t, d=1 and 5, Oracle and Adaptive |
 | Sensitivity | All four model settings, 200 trials at each a=0.05, 0.1, 0.2, e-PS and fixed-budget BH |
 | Betting | K=50, 200 trials, 15,000 pulls, alpha=0.05, Gaussian d=1, deterministic local betting schedule |
 | Galaxy Zoo | K=10,000, 200 trials, 5,000,000 votes, five warmup votes per arm, threshold=0.8, alpha=0.05 |
 | Jester | 140 jokes, 200 trials, 2,000,000 ratings, alpha=0.1, full-population bootstrap with fixed means |
-| Watermark | 200 total trials (40 per pool), five pools of 1,000 streams, 200 watermarked per pool, 500 streams per trial, 40,000 reads, alpha=0.1 |
+| Watermark | 500 total trials (100 per pool), five pools of 1,000 streams, 200 watermarked per pool, 500 streams per trial, 40,000 reads, alpha=0.1 |
 
-All e-PS and UCB policies use the stitched exploration rule below. The defaults
-are s=2, a=0.1, delta=0.1, and c=1 (c=0.25 for Galaxy Zoo).
 
-```text
-W = max(V, c)
-score_variance = a * W / n^2 * [log(8*K*zeta(s)/delta) + s*log(1+log2(W/c))]
-```
+### Introduction figure
 
-The factor 8 matches the paper's one-sided error allocation of `delta/(8*K)`.
+After the Section 6 simulation, run `.venv/bin/python intro.py` to generate
+`output/pdf/intro/figure1.pdf`, a PNG preview and two CSV tables. Use
+`--input PATH/gaussian_d5` if you saved the simulation elsewhere.
+
+
+### Sensitivity analysis
 
 The sensitivity analysis compares e-PS TPR for Oracle and Adaptive e-values.
 It varies `a` over 0.05, 0.1, and 0.2, corresponding to variance multipliers of
@@ -115,48 +90,6 @@ To run a small check of the full sweep and render its figures:
 .venv/bin/python sensitivity.py --arms 6 --trials 2 --horizon 60 --points 3 --output results/sensitivity_smoke
 Rscript --vanilla plot_sensitivity.R results/sensitivity_smoke/analysis
 ```
-
-K includes rejected arms; n is the arm's local observation count. Evidence of
-rejected hypotheses is frozen and retained in the e-BH family. Adaptive
-likelihoods use past observations only. Student-t vectors share one chi-square
-scale, and the pooled mean estimator divides by 1.1894160774. Its exploration
-variance is a numerical proxy. BH stopping curves monitor ordinary fixed-budget
-tests and carry no anytime FDR guarantee.
-
-Galaxy Zoo uses the Task-01 raw count columns for smooth, features/disk, and
-star/artifact, with `dr7objid`. It retains unique, valid galaxies with at least
-30 original votes, selects a uniform subset, and simulates Bernoulli votes with
-replacement at the observed features/disk fraction. The policies receive only
-simulated observations. Star/artifact counts as failure. Allocation is batched
-in phases of up to 2,048 votes with 32 Monte Carlo e-PS draws; e-BH runs at phase
-boundaries after warmup. Obtain the catalog from the [Galaxy Zoo data release](https://data.galaxyzoo.org/).
-
-Galaxy Zoo reports TPR and FDR in `metrics.csv` and a two-panel figure,
-`tpr_fdr_sample_size.pdf`, with a PNG preview. To redraw it from saved results,
-run `Rscript --vanilla galaxyzoo/plot_galaxy_zoo_iid.R results/galaxyzoo_8k_200`.
-
-Jester expects `userId,jokeId,rating`, all 140 observed joke IDs, and ratings in
-[-10,10]. Use the CSV from the [Jester dataset](https://www.kaggle.com/datasets/vikashrajluhaniwal/jester-17m-jokes-ratings-dataset).
-Each joke's complete set of observed ratings is its empirical
-population. A joke is nonnull if its full mean is strictly negative. These labels
-stay fixed across trials and are used only for evaluation. Each pull samples one
-rating uniformly with replacement from the selected joke, preserving the
-frequency of duplicate ratings. Each trial has fresh independent streams per
-joke. Within a trial all three policies see the same nth draw for a given joke,
-regardless of when they select it. This resamples ratings within jokes and does
-not preserve correlations across jokes rated by the same user.
-
-`population.csv` records the counts, means, and labels. `summary.csv` and
-`jester.pdf` report TPR and FDR across budgets. `paired_tpr_gains.csv` compares
-e-PS with Greedy and Uniform within trials. To redraw the curves, run
-`Rscript --vanilla joke/plot_jester.R results/jester_bootstrap_8k_200`.
-
-Watermark generation uses fresh per-token Gumbel-max selected-coordinate
-randomness. Each prompt contributes ten watermarked and forty null streams
-at each pool's temperature. The first 50 tokens form a disjoint variance
-calibration prefix; evaluation never recycles tokens. Prompts, holdout size,
-generation composition, and read checkpoints are explicit implementation
-choices. This reproduces the protocol with newly generated streams.
 
 ## Layout and checks
 

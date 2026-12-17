@@ -24,28 +24,28 @@
     "max_rejections": 6
   },
   "Adaptive_e-PS": {
-    "final_tpr": 0.987,
-    "final_fdr": 0.009166666666666667,
-    "max_capped_stopping_fdr": 0.009999999999999998,
+    "final_tpr": 0.983,
+    "final_fdr": 0.010499999999999999,
+    "max_capped_stopping_fdr": 0.0105,
     "max_rejections": 6
   },
   "Adaptive_Greedy": {
-    "final_tpr": 0.8080000000000002,
-    "final_fdr": 0.017,
-    "max_capped_stopping_fdr": 0.018333333333333333,
+    "final_tpr": 0.8119999999999998,
+    "final_fdr": 0.01675,
+    "max_capped_stopping_fdr": 0.01675,
     "max_rejections": 6
   },
   "Adaptive_Uniform": {
-    "final_tpr": 0.9440000000000001,
-    "final_fdr": 0.016261904761904762,
-    "max_capped_stopping_fdr": 0.0165,
-    "max_rejections": 7
+    "final_tpr": 0.941,
+    "final_fdr": 0.012333333333333333,
+    "max_capped_stopping_fdr": 0.01375,
+    "max_rejections": 6
   },
   "Adaptive_UCB": {
-    "final_tpr": 0.872,
-    "final_fdr": 0.017833333333333333,
-    "max_capped_stopping_fdr": 0.018500000000000003,
-    "max_rejections": 6
+    "final_tpr": 0.8750000000000001,
+    "final_fdr": 0.014178571428571428,
+    "max_capped_stopping_fdr": 0.01417857142857143,
+    "max_rejections": 7
   },
   "Fixed_BH": {
     "final_tpr": 0.998,

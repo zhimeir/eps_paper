@@ -4,6 +4,8 @@ from pathlib import Path
 import hashlib
 import numpy as np
 
+from bandit.simulation import loglog_score_variance
+
 METHODS = ('e-PS', 'Greedy', 'Uniform')
 
 
@@ -63,19 +65,21 @@ def load_pool(path, holdout=50, lam=.25, multiplier=1.):
 
 def stitched_score_variance(variance, counts, n_arms):
     """Section 6 rule with V=n times the held-out log-increment variance."""
-    w = np.maximum(counts * variance, 1.)
-    return .1 * w / counts**2 * (np.log(40 * n_arms * (np.pi**2 / 6)) + 2 * np.log1p(np.log2(w)))
+    return loglog_score_variance(counts * variance, counts, n_arms)
 
 
 def simulate_reference(increments, lengths, truth, variance, budgets, alpha,
                        method, uniforms, normals):
     """No recycling: after exhaustion a stream keeps its e-value but is ineligible.
 
-    Budgets count actual token reads, including one initial read per stream.
+    Budgets include one round-robin evaluation read per stream, but exclude
+    calibration. The first e-BH step uses the entire warm-up at read K.
     The returned actual_reads records early exhaustion of every eligible stream.
     Rejected streams are frozen but still participate in the full e-BH step-up.
     """
     k = len(lengths)
+    if np.any(lengths < 1):
+        raise ValueError('Warm-up requires an evaluation token from each stream')
     counts = np.zeros(k, dtype=np.int64)
     wealth = np.zeros(k)
     rejected = np.zeros(k, dtype=bool)
@@ -86,7 +90,7 @@ def simulate_reference(increments, lengths, truth, variance, budgets, alpha,
         eligible = ~rejected & (counts < lengths)
         arm = -1
         if eligible.any():
-            if t <= k and eligible[t - 1]:
+            if t <= k:
                 arm = t - 1
             elif method == 2:
                 candidates = np.flatnonzero(eligible)
@@ -103,9 +107,10 @@ def simulate_reference(increments, lengths, truth, variance, budgets, alpha,
             wealth[arm] += increments[arm, counts[arm]]
             counts[arm] += 1
             reads += 1
-            updated = ebh(wealth, alpha)
-            assert np.all(~rejected | updated)
-            rejected = updated
+            if t >= k:
+                updated = ebh(wealth, alpha)
+                assert np.all(~rejected | updated)
+                rejected = updated
         trace.append(arm)
         if t == budgets[checkpoint]:
             discoveries = rejected.sum()

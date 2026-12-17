@@ -1,5 +1,5 @@
 {
-  "inputs": "/Users/zren/GitHub/bandit_testing/repo/results/betting/gaussian_d1",
+  "inputs": "/Users/zren/GitHub/eps_paper/results/betting/gaussian_d1",
   "layout": "four panels in one row",
   "curves": ["e-PS", "Greedy", "Uniform"],
   "png_exported": false,

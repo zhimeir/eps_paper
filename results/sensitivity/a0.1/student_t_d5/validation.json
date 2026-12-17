@@ -6,9 +6,9 @@
     "max_rejections": 7
   },
   "Adaptive_e-PS": {
-    "final_tpr": 0.987,
-    "final_fdr": 0.009166666666666667,
-    "max_capped_stopping_fdr": 0.009999999999999998,
+    "final_tpr": 0.983,
+    "final_fdr": 0.010499999999999999,
+    "max_capped_stopping_fdr": 0.0105,
     "max_rejections": 6
   },
   "Fixed_BH": {

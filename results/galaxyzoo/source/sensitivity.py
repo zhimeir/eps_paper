@@ -146,7 +146,8 @@ def run(args):
     configs = [simulation_args([
         '--output', str(root), '--variance-a', str(a), '--trials', str(args.trials),
         '--arms', str(args.arms), '--horizon', str(args.horizon), '--points', str(args.points),
-        '--methods', 'e-PS', '--seed', str(args.seed), '--truth-seed', str(args.truth_seed)]) for a, root in roots.items()]
+        '--methods', 'e-PS', '--no-diagnostics', '--seed', str(args.seed),
+        '--truth-seed', str(args.truth_seed)]) for a, root in roots.items()]
     for config in configs:
         run_experiment(config)
     return analyze(roots, args.output/'analysis')

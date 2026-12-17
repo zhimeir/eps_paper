@@ -25,9 +25,13 @@
     2000000
   ],
   "dataset_sha256": "6e4dcc2d3485e3bd7d0fa7af298fbd4521912c9d2eaafecdcbe1208555d66ebd",
-  "dataset_path": "/Users/zren/GitHub/bandit_testing/joke/jester_ratings.csv",
+  "dataset_path": "/Users/zren/GitHub/eps_paper/data/jester_ratings.csv",
   "bootstrap": true,
-  "initialization": "one rating per joke; counts toward budget",
+  "truth": "full per-joke empirical mean < 0",
+  "sampling": "IID draws with replacement from all ratings of the selected joke",
+  "outcome_rng": "PCG64 per trial and joke, shared local draw sequence across policies",
+  "population_sha256": "ea82ae9618b4fb23c8a3ff8ff4fe256f10e75edf1155ff878c904c70b1367972",
+  "initialization": "one rating per joke in ID order, included in the budget",
   "e_increment": "exp(-lambda_n * Y/10 - lambda_n^2/2)",
   "lambda_schedule": "sqrt(2*log(2/alpha)/(n*log(n+1)))",
   "eps_score_variance": "a*W/n^2 * (log(8*K*(pi^2/6)/delta) + 2*log(1+log2(W)))",
@@ -41,13 +45,10 @@
   },
   "greedy": "largest current e-value; uniform random ties",
   "stop_rejected": true,
-  "ebh_frequency": "every rating",
+  "first_ebh_pull": 140,
+  "ebh_frequency": "at the end of initialization and after each subsequent rating",
   "rng": "NumPy SeedSequence-derived uint32 seeds; Numba thread-local MT19937",
   "numpy_version": "2.3.5",
   "numba_version": "0.68.0",
-  "horizon_source": "2,000,000 default inferred from joke-rating figure axis; exact budgets/seeds unpublished",
-  "truth": "full per-joke empirical mean < 0",
-  "sampling": "IID draws with replacement from all ratings of the selected joke",
-  "outcome_rng": "PCG64 per trial and joke, shared local draw sequence across policies",
-  "population_sha256": "ea82ae9618b4fb23c8a3ff8ff4fe256f10e75edf1155ff878c904c70b1367972"
+  "horizon_source": "2,000,000 default inferred from joke-rating figure axis; exact budgets/seeds unpublished"
 }

@@ -32,7 +32,7 @@
   "variance_delta": 0.1,
   "variance_a": 0.1,
   "diagnostics": true,
-  "output": "results/simulation/gaussian_d1",
+  "output": "/Users/zren/GitHub/eps_paper/results/simulation/gaussian_d1",
   "variance_multiplier": 0.04852813742385703,
   "family": "gaussian",
   "dimension": 1,
@@ -161,6 +161,10 @@
   "initial_pulls": {
     "Oracle": 1,
     "Adaptive": 5
+  },
+  "first_ebh_pull": {
+    "Oracle": 50,
+    "Adaptive": 250
   },
   "oracle_log_variance": [
     0.0004,

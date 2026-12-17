@@ -29,7 +29,7 @@
   "variance_delta": 0.1,
   "variance_a": 0.1,
   "diagnostics": false,
-  "output": "/Users/zren/GitHub/bandit_testing/repo/results/betting/gaussian_d1",
+  "output": "/Users/zren/GitHub/eps_paper/results/betting/gaussian_d1",
   "variance_multiplier": 0.04852813742385703,
   "family": "gaussian",
   "dimension": 1,
@@ -157,6 +157,9 @@
   "variance_calibration": "Gaussian sub-Gaussian proxy",
   "initial_pulls": {
     "Betting": 1
+  },
+  "first_ebh_pull": {
+    "Betting": 50
   },
   "oracle_log_variance": [
     0.0004,

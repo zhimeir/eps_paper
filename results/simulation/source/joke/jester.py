@@ -86,9 +86,10 @@ def simulate_reference(pool, offsets, lengths, nonnull, budgets, alpha, method,
             counts[arm] += 1
             lam = lambdas[counts[arm]]
             log_e[arm] += -lam * y / 10 - lam ** 2 / 2
-            updated = ebh(log_e, alpha)
-            assert np.all(~rejected | updated)
-            rejected = updated
+            if t >= k:
+                updated = ebh(log_e, alpha)
+                assert np.all(~rejected | updated)
+                rejected = updated
             trace.append(arm)
         else:
             trace.append(-1)

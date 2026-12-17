@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# External datasets for the Galaxy Zoo and Jester experiments
+/data/gz2_hart16.csv.gz
+/data/jester_ratings.csv

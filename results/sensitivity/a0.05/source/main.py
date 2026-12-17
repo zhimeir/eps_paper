@@ -20,7 +20,7 @@ def parse_args(argv=None):
     parser.add_argument("--constructions", nargs="+", choices=CONSTRUCTIONS, default=["Oracle", "Adaptive"],
                         help="Betting is available only with --families gaussian --dimensions 1")
     parser.add_argument("--arms", type=int, default=50)
-    parser.add_argument("--trials", type=int, help="Trials per setting (500 for Section 6, 200 for Betting alone)")
+    parser.add_argument("--trials", type=int, default=200, help="Trials per setting (default: 200)")
     parser.add_argument("--horizon", type=int, default=15000)
     parser.add_argument("--points", type=int, default=10)
     parser.add_argument("--alpha", type=float, default=.05)
@@ -46,8 +46,6 @@ def parse_args(argv=None):
     if "Betting" in args.constructions and (args.families != ["gaussian"] or args.dimensions != [1]):
         parser.error("Betting requires --families gaussian --dimensions 1")
     betting_only = args.constructions == ["Betting"]
-    if args.trials is None:
-        args.trials = 200 if betting_only else 500
     if args.diagnostics is None:
         args.diagnostics = not betting_only
     if args.arms < 2 or args.trials < 2 or args.points < 2:

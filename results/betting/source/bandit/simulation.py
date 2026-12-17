@@ -106,9 +106,9 @@ def simulate(theta, budgets, trials, alpha, method, construction, seed,
     variance at s=2, a=0.1, c=1 and delta=0.1.
     UCB uses the same variance with no log-count factor. Adaptive
     coefficients use past observations. Betting uses the deterministic Section
-    7.1 schedule for univariate Gaussian observations. Initialize with one pull
-    per Oracle or Betting arm, or five per Adaptive arm, freezing rejected arms
-    immediately.
+    7.1 schedule for univariate Gaussian observations. Collect one full round
+    for Oracle or Betting, or five for Adaptive. First test all arms at the
+    end of the last round, then test after each pull and freeze rejections.
     """
     if method not in METHODS or construction not in CONSTRUCTIONS:
         raise ValueError('Unknown method or e-process construction')
@@ -116,13 +116,13 @@ def simulate(theta, budgets, trials, alpha, method, construction, seed,
         raise ValueError('Betting requires univariate Gaussian observations')
     variance_c, variance_delta, variance_multiplier, variance_s = variance_parameters(
         variance_c, variance_delta, variance_multiplier, variance_s)
-    initial_pulls = INITIAL_PULLS[construction]
     theta = np.asarray(theta, dtype=float)
     if theta.ndim == 1:
         theta = np.broadcast_to(theta, (trials, theta.size))
     elif theta.ndim != 2 or theta.shape[0] != trials:
         raise ValueError('theta must have shape (arms,) or (trials, arms)')
     k = theta.shape[1]
+    warmup_end = k * INITIAL_PULLS[construction]
     rng = np.random.default_rng(seed)
     shape = (trials, k)
     n = np.zeros(shape, dtype=np.int64)
@@ -149,13 +149,8 @@ def simulate(theta, budgets, trials, alpha, method, construction, seed,
         rows = np.flatnonzero(~rejected.all(axis=1))
         if len(rows):
             available = ~rejected[rows]
-            initializing = (np.any(available & (n[rows] < initial_pulls), axis=1)
-                            if initial_pulls > 1 else np.zeros(len(rows), dtype=bool))
-            if t <= k:
-                arms = np.full(len(rows), t - 1, dtype=int)
-                # An unobserved e-value is 1, so this arm cannot be rejected.
-            elif initializing.all():
-                arms = np.argmin(np.where(available, n[rows], np.iinfo(np.int64).max), axis=1)
+            if t <= warmup_end:
+                arms = np.full(len(rows), (t - 1) % k, dtype=int)
             elif method == 'Uniform':
                 # Select a uniform rank among currently available arms.
                 rank = (rng.random(len(rows)) * available.sum(axis=1)).astype(int)
@@ -175,11 +170,6 @@ def simulate(theta, budgets, trials, alpha, method, construction, seed,
                 else:
                     draws = log_e[rows] / counts + rng.standard_normal(counts.shape) * np.sqrt(score_variance)
                 arms = np.argmax(np.where(available, draws, -np.inf), axis=1)
-            if initializing.any():
-                # Round-robin warmup of eligible arms; freeze early rejections.
-                arms[initializing] = np.argmin(np.where(
-                    available[initializing], n[rows[initializing]],
-                    np.iinfo(np.int64).max), axis=1)
             assert not rejected[rows, arms].any()
             if construction == 'Oracle':
                 coefficient = alternative[arms]
@@ -199,10 +189,16 @@ def simulate(theta, budgets, trials, alpha, method, construction, seed,
                 second_pull_time[rows[second], arms[second]] = t
             if construction == 'Adaptive':
                 mean[rows, arms] += (x.mean(axis=1) / mean_scale - mean[rows, arms]) / n[rows, arms]
-            # Only one e-value changes. A decrease cannot create a rejection;
-            # an increase below every possible cutoff cannot create one either.
-            candidates = rows[(increment > 0) &
-                              (log_e[rows, arms] >= smallest_threshold)]
+            # The first test must include every trial, even when the final
+            # warm-up observation reduced its arm's evidence.
+            if t < warmup_end:
+                candidates = rows[:0]
+            elif t == warmup_end:
+                candidates = rows
+            else:
+                # Since the last test, only the selected arm could cross a cutoff.
+                candidates = rows[(increment > 0) &
+                                  (log_e[rows, arms] >= smallest_threshold)]
             if len(candidates):
                 updated = ebh(log_e[candidates], alpha)
                 assert np.all(~rejected[candidates] | updated)
@@ -210,8 +206,10 @@ def simulate(theta, budgets, trials, alpha, method, construction, seed,
                     record_discovery_hits(hit_time, hit_fdp, candidates,
                                           rejected[candidates], updated, nonnull[candidates], t)
                 rejected[candidates] = updated
-        if audit:
+        if audit and t >= warmup_end:
             np.testing.assert_array_equal(rejected, ebh(log_e, alpha))
+        elif audit:
+            assert not rejected.any()
         if t == budgets[checkpoint]:
             discoveries = rejected.sum(axis=1)
             tpp[:, checkpoint] = (rejected & nonnull).sum(axis=1) / np.maximum(nonnull.sum(axis=1), 1)

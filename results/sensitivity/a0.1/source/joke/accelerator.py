@@ -34,7 +34,8 @@ def simulate(pool, offsets, lengths, nonnull, budgets, lambdas, variance_numerat
 
     Empty replay arrays select the production RNG. Nonempty arrays allow exact
     comparison with the Python reference, including random tie breaking.
-    The variance numerator is indexed by local pull count.
+    The variance numerator is indexed by local pull count. Test the whole
+    family after the first round-robin pass, then after each new rating.
     """
     np.random.seed(seed)
     k = len(lengths)
@@ -114,15 +115,19 @@ def simulate(pool, offsets, lengths, nonnull, budgets, lambdas, variance_numerat
             log_e[arm] += increment
             score_mean[arm] = log_e[arm] / n
             score_sd[arm] = np.sqrt(variance_numerator[n]) / n
-            # Only one unresolved e-value changes: decreases cannot add rejections.
-            if increment > 0 and log_e[arm] >= minimum_threshold:
+            # Earlier warm-up ratings may qualify even when the last one does
+            # not. Only after that full test can we skip impossible changes.
+            if t == k or (t > k and increment > 0 and log_e[arm] >= minimum_threshold):
                 updated = ebh_mask(log_e, thresholds)
                 if audit:
                     assert np.all(~rejected | updated)
                 rejected = updated
                 available_count = k - np.sum(rejected)
             if audit:
-                assert np.all(rejected == ebh_mask(log_e, thresholds))
+                if t < k:
+                    assert not np.any(rejected)
+                else:
+                    assert np.all(rejected == ebh_mask(log_e, thresholds))
         elif audit:
             trace[t - 1] = -1
         if t == budgets[checkpoint]:

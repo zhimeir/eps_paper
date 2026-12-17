@@ -107,14 +107,15 @@ def run(args):
                   outcome_rng='PCG64 per trial and joke, shared local draw sequence across policies',
                   population_sha256=hashlib.sha256(
                       data.ids.tobytes() + data.lengths.tobytes() + means.tobytes()).hexdigest(),
-                  initialization='one rating per joke; counts toward budget',
+                  initialization='one rating per joke in ID order, included in the budget',
                   e_increment='exp(-lambda_n * Y/10 - lambda_n^2/2)',
                   lambda_schedule='sqrt(2*log(2/alpha)/(n*log(n+1)))',
                   eps_score_variance='a*W/n^2 * (log(8*K*(pi^2/6)/delta) + 2*log(1+log2(W)))',
                   exploration_variance=dict(s=2, a=.1, c=1., delta=.1, intrinsic_time='max(V,1)',
                                             proxy='V=sum_{i=1}^n lambda_i^2'),
                   greedy='largest current e-value; uniform random ties',
-                  stop_rejected=True, ebh_frequency='every rating',
+                  stop_rejected=True, first_ebh_pull=len(data.ids),
+                  ebh_frequency='at the end of initialization and after each subsequent rating',
                   rng='NumPy SeedSequence-derived uint32 seeds; Numba thread-local MT19937',
                   numpy_version=np.__version__, numba_version=numba.__version__,
                   horizon_source='2,000,000 default inferred from joke-rating figure axis; exact budgets/seeds unpublished')

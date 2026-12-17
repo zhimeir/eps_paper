@@ -104,6 +104,6 @@ def run(directory):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('directory', nargs='?', default='results/galaxy_zoo_iid_main')
+    parser.add_argument('directory', type=Path, help='Completed Galaxy Zoo IID result directory')
     result = run(parser.parse_args().directory)
     print(json.dumps(result['final_metrics'], indent=2))

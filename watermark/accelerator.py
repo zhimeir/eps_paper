@@ -18,6 +18,8 @@ def simulate(increments, lengths, truth, score_sd, budgets, alpha, method, seed,
              uniforms, normals, audit=False):
     np.random.seed(seed)
     k, points = len(lengths), len(budgets)
+    if np.any(lengths < 1):
+        raise ValueError('Warm-up requires an evaluation token from each stream')
     counts = np.zeros(k, dtype=np.int64)
     wealth = np.zeros(k)
     rejected = np.zeros(k, dtype=np.bool_)
@@ -40,7 +42,7 @@ def simulate(increments, lengths, truth, score_sd, budgets, alpha, method, seed,
         if available:
             choice = uniforms[t - 1] if replay else np.random.random()
             arm = -1
-            if t <= k and not rejected[t - 1] and counts[t - 1] < lengths[t - 1]:
+            if t <= k:
                 arm = t - 1
             elif method == 2:
                 rank = int(choice * available)
@@ -79,15 +81,19 @@ def simulate(increments, lengths, truth, score_sd, budgets, alpha, method, seed,
             wealth[arm] += increment
             mean[arm] = wealth[arm] / counts[arm]
             sd[arm] = score_sd[arm, counts[arm] - 1]
-            # An increase below the smallest e-BH cutoff cannot change the set.
-            if increment > 0 and wealth[arm] >= limits[-1]:
+            # The first step must consider all warm-up evidence, even if the
+            # last stream lost wealth. Later only one unresolved stream changes.
+            if t == k or (t > k and increment > 0 and wealth[arm] >= limits[-1]):
                 updated = ebh(wealth, limits)
                 if audit:
                     assert np.all(~rejected | updated)
                 rejected = updated
             if audit:
                 trace[t - 1] = arm
-                assert np.all(rejected == ebh(wealth, limits))
+                if t < k:
+                    assert not np.any(rejected)
+                else:
+                    assert np.all(rejected == ebh(wealth, limits))
         if t == budgets[checkpoint]:
             r, tp = np.sum(rejected), np.sum(rejected & truth)
             tpp[checkpoint] = tp / max(np.sum(truth), 1)

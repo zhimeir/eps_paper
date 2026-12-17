@@ -3,12 +3,11 @@ script_arg <- grep("^--file=", commandArgs(), value = TRUE)[[1]]
 script <- normalizePath(sub("^--file=", "", script_arg), mustWork = TRUE)
 project <- dirname(dirname(script))
 args <- commandArgs(trailingOnly = TRUE)
-if (length(args) > 1 || any(args %in% c("--help", "-h"))) {
-  cat("Usage: Rscript joke/plot_jester.R [RESULT_DIRECTORY]\n")
+if (length(args) != 1 || any(args %in% c("--help", "-h"))) {
+  cat("Usage: Rscript joke/plot_jester.R RESULT_DIRECTORY\n")
   quit(status = if (any(args %in% c("--help", "-h"))) 0 else 1)
 }
-out <- normalizePath(if (length(args)) args[[1]] else
-                       file.path(dirname(script), "results", "loglog_s2_a01"), mustWork = TRUE)
+out <- normalizePath(args[[1]], mustWork = TRUE)
 theme_source <- file.path(project, "plot.R")
 source(theme_source)
 config <- fromJSON(file.path(out, "config.json"))

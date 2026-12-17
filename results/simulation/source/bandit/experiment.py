@@ -50,6 +50,7 @@ def run_setting(family, dimension, args):
               "variance_kappa": 0.,
               "variance_calibration": "Gaussian sub-Gaussian proxy" if family == "gaussian" else "empirical Student-t variance proxy",
               "initial_pulls": {c: INITIAL_PULLS[c] for c in args.constructions},
+              "first_ebh_pull": {c: args.arms * INITIAL_PULLS[c] for c in args.constructions},
               "oracle_log_variance": variance.tolist(), "quadrature_error": error,
               "adaptive_estimator": "pooled_past_mean/mean_scale", "mean_scale": float(model.mean_scale),
               "variance_proxy": "max(null,fitted-alternative) log-LR variance",

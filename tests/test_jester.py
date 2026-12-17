@@ -34,6 +34,7 @@ class JesterTests(unittest.TestCase):
             self.assertEqual(report['population_ratings'], sum(map(len, populations)))
             config = json.loads((out / 'config.json').read_text())
             self.assertIn('log(8*K', config['eps_score_variance'])
+            self.assertEqual(config['first_ebh_pull'], 140)
             with (out / 'population.csv').open() as stream:
                 rows = list(csv.DictReader(stream))
             self.assertEqual([row['nonnull'] for row in rows[:3]], ['True', 'False', 'False'])
@@ -70,6 +71,32 @@ class JesterTests(unittest.TestCase):
             for rank in range(1, k + 1):
                 values = np.r_[np.full(rank, thresholds[rank - 1]), np.full(k - rank, -10.)]
                 np.testing.assert_array_equal(ebh_mask(values, thresholds), ebh(values, .1))
+
+    def test_first_ebh_checks_all_jokes_after_the_last_warmup_rating(self):
+        # At this level the first three jokes would already pass e-BH after
+        # rating three. The final warm-up rating decreases the fourth e-value.
+        pool = np.array([-10., -10., -10., 10.])
+        k, alpha = len(pool), .99
+        offsets, lengths = np.arange(k), np.ones(k, dtype=np.int64)
+        truth = pool < 0
+        budgets = np.arange(1, k + 2)
+        uniforms = np.full((k + 1, 2), .25)
+        normals = np.zeros((k + 1, k))
+        lambdas, variance = schedule(k + 1, alpha)
+        numerator = score_variance_numerator(variance, k)
+        for i, method in enumerate(METHODS):
+            fast = simulate(pool, offsets, lengths, truth, budgets, lambdas, numerator,
+                            alpha, i, 7, uniforms, normals, True)
+            reference = simulate_reference(pool, offsets, lengths, truth, budgets,
+                                           alpha, method, uniforms, normals)
+            for tpp, fdp, counts, rejected, log_e, trace in (reference, fast):
+                np.testing.assert_array_equal(ebh(log_e[k - 2], alpha), truth)
+                self.assertFalse(rejected[:k - 1].any())
+                np.testing.assert_array_equal(rejected[k - 1], truth)
+                np.testing.assert_array_equal(counts[k - 1], np.ones(k))
+                np.testing.assert_array_equal(trace, [0, 1, 2, 3, 3])
+                np.testing.assert_array_equal(tpp, [0., 0., 0., 1., 1.])
+                self.assertFalse(fdp.any())
 
     def test_accelerator_replays_reference(self):
         for seed in (17, 29):

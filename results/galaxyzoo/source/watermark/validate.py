@@ -20,7 +20,7 @@ def validate(output, data_directory=None):
         dict(config=config, sources=sources), sort_keys=True).encode()).hexdigest()
     for name, expected in sources.items():
         checks['source_hashes'] &= hashlib.sha256(
-            (output / 'source' / 'watermark' / name).read_bytes()).hexdigest() == expected
+            (output / 'source' / name).read_bytes()).hexdigest() == expected
     count = 0
     checks['budget_accounting'] &= config['trials'] == len(config['pool_ids']) * config['repetitions_per_pool']
     max_fdr = np.zeros((3, len(config['budgets'])))

@@ -1,5 +1,5 @@
 {
-  "dataset_path": "/Users/zren/GitHub/bandit_testing/galaxyzoo/gz2_hart16.csv.gz",
+  "dataset_path": "/Users/zren/GitHub/eps_paper/data/gz2_hart16.csv.gz",
   "vote_threshold": 0.8,
   "min_original_votes": 30,
   "n_hypotheses": 10000,

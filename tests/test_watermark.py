@@ -36,6 +36,8 @@ class WatermarkTests(unittest.TestCase):
             self.assertIn('watermark/core.py', sources)
             self.assertEqual(config['trials'], 200)
             self.assertEqual(config['repetitions_per_pool'], 40)
+            self.assertEqual(config['first_ebh_pull'], config['K'])
+            self.assertEqual(config['budgets'][0], config['K'])
             for pool in range(5):
                 self.assertEqual(len(list(output.glob(f'pool{pool}_rep*.npz'))), 40)
             validation = json.loads((output/'validation.json').read_text())
@@ -96,6 +98,31 @@ class WatermarkTests(unittest.TestCase):
         wealth = np.log([60., 60., 60., 1.])
         # At alpha=.05 the first rank needs 80, but the third only 26.67.
         np.testing.assert_array_equal(ebh(wealth, .05), [True, True, True, False])
+
+    def test_warmup_defers_early_crossing_until_every_stream_is_read(self):
+        # At alpha=.5 the first arm crosses 6 at read 1. The final warm-up
+        # token decreases wealth, so testing only the last arm would miss it.
+        increments = np.log([[8., 1.], [1., 4.], [.8, 1.]])
+        lengths = np.full(3, 2)
+        truth = np.array([True, True, False])
+        budgets = np.arange(1, 5)
+        variance = np.zeros(3)
+        score_sd = np.sqrt(stitched_score_variance(variance[:, None], np.arange(1, 3), 3))
+        uniforms, normals = np.zeros(4), np.zeros((4, 3))
+        for method in range(3):
+            with self.subTest(method=method):
+                expected = simulate_reference(increments, lengths, truth, variance, budgets,
+                                              .5, method, uniforms, normals)
+                actual = simulate(increments, lengths, truth, score_sd, budgets,
+                                  .5, method, 0, uniforms, normals, True)
+                for a, b in zip(expected, actual):
+                    np.testing.assert_array_equal(a, b)
+                np.testing.assert_array_equal(actual[7], [0, 1, 2, 1])
+                np.testing.assert_array_equal(actual[5], budgets)
+                np.testing.assert_array_equal(actual[2][2], [1, 1, 1])
+                np.testing.assert_array_equal(actual[3], [
+                    [False, False, False], [False, False, False],
+                    [True, False, False], [True, True, False]])
 
     def test_replay_all_policies_and_exhaustion(self):
         rng = np.random.default_rng(48)

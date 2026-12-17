@@ -20,7 +20,7 @@ def parse_args(argv=None):
     parser.add_argument("--constructions", nargs="+", choices=CONSTRUCTIONS, default=["Oracle", "Adaptive"],
                         help="Betting is available only with --families gaussian --dimensions 1")
     parser.add_argument("--arms", type=int, default=50)
-    parser.add_argument("--trials", type=int, default=200)
+    parser.add_argument("--trials", type=int, default=200, help="Trials per setting (default: 200)")
     parser.add_argument("--horizon", type=int, default=15000)
     parser.add_argument("--points", type=int, default=10)
     parser.add_argument("--alpha", type=float, default=.05)
@@ -34,7 +34,8 @@ def parse_args(argv=None):
     parser.add_argument("--variance-c", type=float, default=1., help="Minimum intrinsic time")
     parser.add_argument("--variance-delta", type=float, default=.1, help="Exploration error parameter")
     parser.add_argument("--variance-a", type=float, default=.1, help="Effective score variance coefficient")
-    parser.add_argument("--diagnostics", action="store_true", help="Save second-pull evidence and accumulated variance")
+    parser.add_argument("--diagnostics", action=argparse.BooleanOptionalAction,
+                        help="Save second-pull evidence and accumulated variance (enabled for Section 6)")
     parser.add_argument("--output", type=Path, required=True)
 
     args = parser.parse_args(argv)
@@ -44,6 +45,9 @@ def parse_args(argv=None):
             parser.error(f"Duplicate {name}")
     if "Betting" in args.constructions and (args.families != ["gaussian"] or args.dimensions != [1]):
         parser.error("Betting requires --families gaussian --dimensions 1")
+    betting_only = args.constructions == ["Betting"]
+    if args.diagnostics is None:
+        args.diagnostics = not betting_only
     if args.arms < 2 or args.trials < 2 or args.points < 2:
         parser.error("Require arms, trials and points >= 2")
     minimum_horizon = args.arms * max(INITIAL_PULLS[c] for c in args.constructions)

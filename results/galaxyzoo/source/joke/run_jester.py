@@ -1,4 +1,4 @@
-"""Reproduce Joke rating mean testing with the supplied Jester ratings."""
+"""Bootstrap from each joke’s full population of Jester ratings."""
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -13,7 +13,7 @@ import numpy as np
 
 from bandit.results import PROJECT_ROOT, budget_records, write_csv, write_json
 from joke.accelerator import bootstrap_streams, simulate
-from joke.jester import METHODS, load_ratings, schedule, score_variance_numerator, split_ratings
+from joke.jester import METHODS, load_ratings, schedule, score_variance_numerator
 
 
 def seed_for(seed, replication, stream):
@@ -34,25 +34,18 @@ def source_hashes():
     return {name: hashlib.sha256((PROJECT_ROOT / name).read_bytes()).hexdigest() for name in files}
 
 
-def replication(data, means, budgets, lambdas, variance_numerator, config, fingerprint, out, rep):
+def replication(data, nonnull, budgets, lambdas, variance_numerator, config, fingerprint, out, rep):
     data_seed = seed_for(config['seed'], rep, 0)
-    if config['bootstrap']:
-        pool, offsets, lengths, label_means = data.values, data.offsets, data.lengths, means
-        metadata = dict(outcome_seed=np.uint32(data_seed))
-    else:
-        pool, offsets, lengths, label_means, pool_means = split_ratings(data, data_seed)
-        metadata = dict(split_seed=np.uint32(data_seed), label_means=label_means,
-                        pool_means=pool_means, pool_lengths=lengths, label_lengths=data.lengths // 2)
     policy_seeds = np.array([seed_for(config['seed'], rep, i + 1) for i in range(len(METHODS))], dtype=np.uint32)
-    results = [simulate(pool, offsets, lengths, label_means < 0, budgets, lambdas, variance_numerator,
+    results = [simulate(data.values, data.offsets, data.lengths, nonnull, budgets, lambdas, variance_numerator,
                         config['alpha'], i, int(policy_seeds[i]),
                         np.empty((0, 2)), np.empty((0, len(data.ids))),
-                        outcome_rngs=bootstrap_streams(data_seed, len(lengths)) if config['bootstrap'] else None)
+                        outcome_rngs=bootstrap_streams(data_seed, len(data.ids)))
                for i in range(len(METHODS))]
     names = ('tpp', 'fdp', 'counts', 'rejected', 'log_e')
     arrays = {name: np.stack([r[i] for r in results]) for i, name in enumerate(names)}
     atomic_npz(out / f'rep{rep:03d}.npz', fingerprint=np.array(fingerprint),
-               replication=np.array(rep), policy_seeds=policy_seeds, **metadata, **arrays)
+               replication=np.array(rep), policy_seeds=policy_seeds, outcome_seed=np.uint32(data_seed), **arrays)
     return rep
 
 
@@ -61,31 +54,17 @@ def summarize(out):
     out = Path(out)
     config = json.loads((out / 'config.json').read_text())
     budgets = np.array(config['budgets'])
-    trials = {name: [] for name in ('tpp', 'fdp', 'pool_tpp', 'pool_fdp')}
-    label_means, pool_means = [], []
+    trials = {'tpp': [], 'fdp': []}
     for rep in range(config['trials']):
         with np.load(out / f'rep{rep:03d}.npz', allow_pickle=False) as r:
-            trials['tpp'].append(r['tpp'])
-            trials['fdp'].append(r['fdp'])
-            if config['bootstrap']:
-                continue
-            truth = r['pool_means'] < 0
-            rejected = r['rejected']
-            trials['pool_tpp'].append((rejected & truth).sum(axis=2) / max(truth.sum(), 1))
-            trials['pool_fdp'].append((rejected & ~truth).sum(axis=2) / np.maximum(rejected.sum(axis=2), 1))
-            label_means.append(r['label_means'])
-            pool_means.append(r['pool_means'])
+            for name in trials:
+                trials[name].append(r[name])
     trials = {name: np.array(rows) for name, rows in trials.items()}
-    records, pool_records = [], []
+    records = []
     for i, method in enumerate(METHODS):
-        records += budget_records({'tpp': trials['tpp'][:, i], 'fdp': trials['fdp'][:, i]},
+        records += budget_records({name: values[:, i] for name, values in trials.items()},
                                   budgets, 'Betting', method)
-        if not config['bootstrap']:
-            pool_records += budget_records({'tpp': trials['pool_tpp'][:, i], 'fdp': trials['pool_fdp'][:, i]},
-                                           budgets, 'Betting', method)
     write_csv(out / 'summary.csv', records)
-    if pool_records:
-        write_csv(out / 'sampling_pool_summary.csv', pool_records)
     pairs = []
     for baseline in (1, 2):
         for j, budget in enumerate(budgets):
@@ -97,19 +76,9 @@ def summarize(out):
                               ci95_high=float(delta.mean() + 1.96 * se)))
     write_csv(out / 'paired_tpr_gains.csv', pairs)
     with np.load(out / 'dataset.npz') as data:
-        ids = data['ids']
-        if config['bootstrap']:
-            write_csv(out / 'population.csv', [
-                dict(joke_id=int(joke), ratings=int(n), mean_rating=float(mean), nonnull=bool(mean < 0))
-                for joke, n, mean in zip(ids, data['counts'], data['full_means'])])
-        else:
-            label_means, pool_means = np.array(label_means), np.array(pool_means)
-            write_csv(out / 'split_summary.csv', [dict(
-                joke_id=int(ids[k]), mean_label_rating=float(label_means[:, k].mean()),
-                mean_pool_rating=float(pool_means[:, k].mean()),
-                nonnull_replications=int((label_means[:, k] < 0).sum()),
-                split_sign_disagreements=int(((label_means[:, k] < 0) != (pool_means[:, k] < 0)).sum()))
-                for k in range(len(ids))])
+        write_csv(out / 'population.csv', [
+            dict(joke_id=int(joke), ratings=int(n), mean_rating=float(mean), nonnull=bool(mean < 0))
+            for joke, n, mean in zip(data['ids'], data['counts'], data['full_means'])])
     write_json(out / 'validation.json', validate(out))
     print(f"\nFinal budget summary ({config['truth']}):", flush=True)
     for row in records:
@@ -127,31 +96,29 @@ def run(args):
     if len(data.ids) != 140:
         raise ValueError('joke rating requires all 140 observed joke IDs')
     means = data.means
+    nonnull = means < 0
     budgets = np.unique(np.rint(np.geomspace(140, args.horizon, args.points)).astype(np.int64))
     config = dict(experiment='Joke rating mean testing', trials=args.trials,
                   horizon=args.horizon, points=args.points, alpha=args.alpha, seed=args.seed,
                   K=140, methods=list(METHODS), budgets=budgets.tolist(),
                   dataset_sha256=data.sha256, dataset_path=str(Path(args.data).resolve()),
-                  bootstrap=args.bootstrap,
-                  initialization='one rating per joke; counts toward budget',
+                  bootstrap=True, truth='full per-joke empirical mean < 0',
+                  sampling='IID draws with replacement from all ratings of the selected joke',
+                  outcome_rng='PCG64 per trial and joke, shared local draw sequence across policies',
+                  population_sha256=hashlib.sha256(
+                      data.ids.tobytes() + data.lengths.tobytes() + means.tobytes()).hexdigest(),
+                  initialization='one rating per joke in ID order, included in the budget',
                   e_increment='exp(-lambda_n * Y/10 - lambda_n^2/2)',
                   lambda_schedule='sqrt(2*log(2/alpha)/(n*log(n+1)))',
                   eps_score_variance='a*W/n^2 * (log(8*K*(pi^2/6)/delta) + 2*log(1+log2(W)))',
                   exploration_variance=dict(s=2, a=.1, c=1., delta=.1, intrinsic_time='max(V,1)',
                                             proxy='V=sum_{i=1}^n lambda_i^2'),
                   greedy='largest current e-value; uniform random ties',
-                  stop_rejected=True, ebh_frequency='every rating',
+                  stop_rejected=True, first_ebh_pull=len(data.ids),
+                  ebh_frequency='at the end of initialization and after each subsequent rating',
                   rng='NumPy SeedSequence-derived uint32 seeds; Numba thread-local MT19937',
                   numpy_version=np.__version__, numba_version=numba.__version__,
                   horizon_source='2,000,000 default inferred from joke-rating figure axis; exact budgets/seeds unpublished')
-    if args.bootstrap:
-        config.update(truth='full per-joke empirical mean < 0',
-                      sampling='IID draws with replacement from all ratings of the selected joke',
-                      outcome_rng='PCG64 per trial and joke, shared local draw sequence across policies',
-                      population_sha256=hashlib.sha256(data.ids.tobytes() + data.lengths.tobytes() + means.tobytes()).hexdigest())
-    else:
-        config.update(split='independent per-joke shuffle per replication; floor(N/2) labels, ceil(N/2) pool',
-                      truth='label-half empirical mean < 0', sampling='pool-half ratings with replacement')
     sources = source_hashes()
     fingerprint = hashlib.sha256(json.dumps(dict(config=config, sources=sources), sort_keys=True).encode()).hexdigest()
     out = Path(args.output)
@@ -188,10 +155,10 @@ def run(args):
     simulate(np.zeros(140), np.arange(140), np.ones(140, dtype=np.int64),
              np.zeros(140, dtype=bool), np.array([140]), lambdas, variance_numerator, args.alpha,
              0, 0, np.empty((0, 2)), np.empty((0, 140)),
-             outcome_rngs=bootstrap_streams(0, 140) if args.bootstrap else None)
+             outcome_rngs=bootstrap_streams(0, 140))
     start = time.monotonic()
     with ThreadPoolExecutor(max_workers=args.workers) as executor:
-        futures = [executor.submit(replication, data, means, budgets, lambdas, variance_numerator, config,
+        futures = [executor.submit(replication, data, nonnull, budgets, lambdas, variance_numerator, config,
                                    fingerprint, out, rep) for rep in pending]
         for i, future in enumerate(as_completed(futures), 1):
             future.result()
@@ -207,7 +174,6 @@ def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--data', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--bootstrap', action='store_true', help='Use full per-joke populations for truth and IID sampling')
     parser.add_argument('--trials', type=int, default=200)
     parser.add_argument('--horizon', type=int, default=2_000_000)
     parser.add_argument('--points', type=int, default=11)

@@ -29,7 +29,7 @@
   "variance_delta": 0.1,
   "variance_a": 0.1,
   "diagnostics": false,
-  "output": "/Users/zren/GitHub/bandit_testing/repo/results/sensitivity/a0.1/gaussian_d5",
+  "output": "/Users/zren/GitHub/eps_paper/results/sensitivity/a0.1/gaussian_d5",
   "variance_multiplier": 0.04852813742385703,
   "family": "gaussian",
   "dimension": 5,
@@ -158,6 +158,10 @@
   "initial_pulls": {
     "Oracle": 1,
     "Adaptive": 5
+  },
+  "first_ebh_pull": {
+    "Oracle": 50,
+    "Adaptive": 250
   },
   "oracle_log_variance": [
     0.002,

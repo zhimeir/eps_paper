@@ -6,6 +6,6 @@
   "galaxyzoo/bernoulli_eprocess.py": "4d86c59ff63d3bb550fe49fb593f0d132d52121601befddcb8fb94efb794995d",
   "galaxyzoo/galaxy_zoo_data.py": "45f6204937005bc60ca669ebd24c1a85d3a9f165f1085eb84c9529a87d1563bf",
   "bandit/batched_sampler.py": "b15dae731b95f145f8048cb9bc16ff0bf34113875943c91bf7b9657e39f277f1",
-  "bandit/simulation.py": "a7b3eb5613623b97b65ce16b333f1c10e401d4e6e2bf8b14485038e3b7f7d11d",
+  "bandit/simulation.py": "984b6446bb218dc7d8a25da8cf5a189a212e313db59679c00754be0b295b5dcf",
   "bandit/results.py": "682decc4f7d16a895cb7301f89e5d8a365c9ad493fdc3e909f2864c7aa2594c9"
 }

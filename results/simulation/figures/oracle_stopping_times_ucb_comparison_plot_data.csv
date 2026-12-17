@@ -26,7 +26,7 @@
 "Oracle","e-PS","Gaussian (d=5)","e-PS","Sample size",7,15000,0,15000,15000
 "Oracle","e-PS","Gaussian (d=5)","e-PS","Sample size",8,15000,0,15000,15000
 "Oracle","e-PS","Gaussian (d=5)","e-PS","Sample size",9,15000,0,15000,15000
-"Oracle","UCB","Gaussian (d=5)","UCB","Sample size",1,63.855,0.941382429938537,62.0098904373205,65.7001095626795
+"Oracle","UCB","Gaussian (d=5)","UCB","Sample size",1,63.965,0.929915366009025,62.1423658826223,65.7876341173777
 "Oracle","UCB","Gaussian (d=5)","UCB","Sample size",2,90.15,1.99225573523402,86.2451787589413,94.0548212410587
 "Oracle","UCB","Gaussian (d=5)","UCB","Sample size",3,157.94,8.49645400465784,141.286950150871,174.593049849129
 "Oracle","UCB","Gaussian (d=5)","UCB","Sample size",4,990.85,203.142925618007,592.689865788706,1389.01013421129

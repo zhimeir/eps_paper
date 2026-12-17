@@ -82,6 +82,8 @@ class StandaloneTests(unittest.TestCase):
             self.assertEqual(run.returncode, 0, run.stderr)
             for setting in ('gaussian_d1', 'gaussian_d5', 'student_t_d1', 'student_t_d5'):
                 self.assertTrue(json.loads((output/setting/'validation.json').read_text()))
+                config = json.loads((output/setting/'config.json').read_text())
+                self.assertEqual(config['first_ebh_pull'], {'Oracle': 4, 'Adaptive': 20})
             manifest = json.loads((output/'source_sha256.json').read_text())
             self.assertIn('watermark/generate.py', manifest)
             self.assertFalse(any(name.startswith(('gene/', 'drug/', 'results/', 'output/')) for name in manifest))

@@ -66,14 +66,14 @@
 "Betting","e-PS","Gaussian (d=1)","e-PS","Sample size",5,14482.345,131.899152811673,14223.8226604891,14740.8673395109,3
 "Betting","e-PS","Gaussian (d=1)","e-PS","Sample size",6,14992.26,7.74,14977.0896,15000,3
 "Betting","e-PS","Gaussian (d=1)","e-PS","Sample size",7,15000,0,15000,15000,3
-"Betting","Greedy","Gaussian (d=1)","Greedy","Sample size",1,3639.535,428.851706332148,2798.98565558899,4480.08434441101,3
+"Betting","Greedy","Gaussian (d=1)","Greedy","Sample size",1,3639.845,428.83862388028,2799.32129719465,4480.36870280535,3
 "Betting","Greedy","Gaussian (d=1)","Greedy","Sample size",2,8513.16,494.462093675958,7544.01429639512,9482.30570360488,3
 "Betting","Greedy","Gaussian (d=1)","Greedy","Sample size",3,12631.265,362.502334525666,11920.7604243297,13341.7695756703,3
 "Betting","Greedy","Gaussian (d=1)","Greedy","Sample size",4,14369.125,194.518998172738,13987.8677635814,14750.3822364186,3
 "Betting","Greedy","Gaussian (d=1)","Greedy","Sample size",5,14833.415,97.6820995718192,14641.9580848392,15000,3
 "Betting","Greedy","Gaussian (d=1)","Greedy","Sample size",6,15000,0,15000,15000,3
 "Betting","Greedy","Gaussian (d=1)","Greedy","Sample size",7,15000,0,15000,15000,3
-"Betting","Uniform","Gaussian (d=1)","Uniform","Sample size",1,2384.23,123.561642441797,2142.04918081408,2626.41081918592,3
+"Betting","Uniform","Gaussian (d=1)","Uniform","Sample size",1,2384.41,123.544483919903,2142.26281151699,2626.55718848301,3
 "Betting","Uniform","Gaussian (d=1)","Uniform","Sample size",2,5067.585,201.875245728805,4671.90951837154,5463.26048162846,3
 "Betting","Uniform","Gaussian (d=1)","Uniform","Sample size",3,8723.68,272.967953073296,8188.66281197634,9258.69718802366,3
 "Betting","Uniform","Gaussian (d=1)","Uniform","Sample size",4,14854.425,53.9724094029421,14748.6390775702,14960.2109224298,3

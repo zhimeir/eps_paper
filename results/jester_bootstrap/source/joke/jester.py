@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
-from bandit.simulation import STITCHED_A, betting_coefficient, ebh, eps_scores, greedy_ties, loglog_score_variance
+from bandit.simulation import betting_coefficient, ebh, eps_scores, greedy_ties, loglog_score_variance
 
 METHODS = ('e-PS', 'Greedy', 'Uniform')
 
@@ -40,29 +40,6 @@ def load_ratings(path):
                    hashlib.sha256(path.read_bytes()).hexdigest())
 
 
-def split_ratings(data, seed):
-    """Shuffle each joke independently; floor(N/2) labels, remaining ratings pool.
-
-    Original row positions are disjoint across the two halves. Identical numerical
-    ratings can occur in both halves, as in the original dataset.
-    """
-    if np.any(data.lengths < 2):
-        raise ValueError('Each joke requires at least two ratings for the split')
-    rng = np.random.default_rng(seed)
-    label_means = np.empty(len(data.ids))
-    pool_means = np.empty(len(data.ids))
-    lengths = data.lengths - data.lengths // 2
-    offsets = np.r_[0, np.cumsum(lengths)[:-1]].astype(np.int64)
-    pool = np.empty(lengths.sum())
-    for k, (start, n) in enumerate(zip(data.offsets, data.lengths)):
-        shuffled = rng.permutation(data.values[start:start + n])
-        half = n // 2
-        label_means[k] = shuffled[:half].mean()
-        pool_means[k] = shuffled[half:].mean()
-        pool[offsets[k]:offsets[k] + lengths[k]] = shuffled[half:]
-    return pool, offsets, lengths, label_means, pool_means
-
-
 def schedule(horizon, alpha):
     """Reuse the repository schedule; index 0 is an unused sentinel."""
     lambdas = np.r_[0., betting_coefficient(np.arange(1, horizon + 1), alpha)]
@@ -71,8 +48,7 @@ def schedule(horizon, alpha):
 
 def score_variance_numerator(cumulative_variance, n_arms):
     """Section 6 loglog variance before dividing by the local count squared."""
-    return loglog_score_variance(
-        cumulative_variance, 1, n_arms, s=2., c=1., delta=.1, multiplier=.1 / STITCHED_A)
+    return loglog_score_variance(cumulative_variance, 1, n_arms)
 
 
 def simulate_reference(pool, offsets, lengths, nonnull, budgets, alpha, method,
@@ -110,9 +86,10 @@ def simulate_reference(pool, offsets, lengths, nonnull, budgets, alpha, method,
             counts[arm] += 1
             lam = lambdas[counts[arm]]
             log_e[arm] += -lam * y / 10 - lam ** 2 / 2
-            updated = ebh(log_e, alpha)
-            assert np.all(~rejected | updated)
-            rejected = updated
+            if t >= k:
+                updated = ebh(log_e, alpha)
+                assert np.all(~rejected | updated)
+                rejected = updated
             trace.append(arm)
         else:
             trace.append(-1)

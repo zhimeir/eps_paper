@@ -17,7 +17,7 @@ def main(argv=None):
     parser.add_argument('--data', type=Path, help='Catalog, ratings CSV, or generated watermark pool directory')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--workers', type=int, default=8)
-    parser.add_argument('--trials', type=int, help='Override the default of 500 trials for simulation or 200 otherwise')
+    parser.add_argument('--trials', type=int, help='Override the default of 200 trials per setting')
     args = parser.parse_args(argv)
     if args.workers < 1:
         parser.error('--workers must be positive')

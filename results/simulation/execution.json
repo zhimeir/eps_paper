@@ -1,8 +1,0 @@
-{
-  "settings": 4,
-  "workers": 4,
-  "elapsed_seconds": 338.9228551670676,
-  "new_method_construction_runs": 36,
-  "logarithmic_constant": "8*K*zeta(s)/delta",
-  "reproduction": "run_command.txt invokes the same run_setting pipeline sequentially through main.py"
-}

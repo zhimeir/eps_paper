@@ -120,8 +120,11 @@ def run(args):
         raise ValueError('Need five 1000-stream pools with 200 watermarked each; '
                          '--allow-nonpaper-sizes is reserved for explicitly labeled pilot/validation runs')
     budgets = np.unique(np.rint(np.geomspace(args.arms, args.horizon, args.points)).astype(np.int64)).tolist()
-    source_files = sorted([*ROOT.glob('*.py'), ROOT / 'requirements.txt', ROOT / 'prompts.json'])
-    sources = {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+    bandit = ROOT.parent / 'bandit'
+    source_files = sorted([*ROOT.glob('*.py'), ROOT / 'requirements.txt', ROOT / 'prompts.json',
+                           ROOT.parent / 'requirements.txt',
+                           bandit / '__init__.py', bandit / 'simulation.py', bandit / 'models.py'])
+    sources = {p.relative_to(ROOT.parent).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
                for p in source_files}
     source = args.data / 'generation_config.json'
     config = dict(experiment='Watermark detection', K=args.arms, alpha=args.alpha,
@@ -134,13 +137,16 @@ def run(args):
                   generation=json.loads(source.read_text()),
                   truth='generation watermark labels; used only for evaluation',
                   calibration='first holdout tokens of each stream; ddof=1 log-increment variance times multiplier',
-                  initialization='one evaluation token per stream, included in read budget',
+                  initialization='one evaluation token per stream in round-robin order. '
+                                 'The read budget includes warm-up and excludes calibration.',
+                  first_ebh_pull=args.arms,
                   sampling='without-replacement subsets; sequential token reads, finite streams, no recycling',
-                  epsilon_ps='N(log_e/n, G), G=a*W/n^2 * (log(4*K*(pi^2/6)/delta) + 2*log(1+log2(W)))',
+                  epsilon_ps='N(log_e/n, G), G=a*W/n^2 * (log(8*K*(pi^2/6)/delta) + 2*log(1+log2(W)))',
                   exploration_variance=dict(s=2, a=.1, c=1., delta=.1, intrinsic_time='max(V,1)',
                                             proxy='V=n times held-out per-token log-increment variance'),
                   greedy='largest current log_e; random ties',
-                  ebh='full step-up after every token; rejected wealth frozen and retained in e-BH',
+                  ebh='first full step-up at read K and after each subsequent evaluation read. '
+                      'Rejected wealth stays frozen and participates in e-BH.',
                   horizon_source='40,000, inferred from watermark figure endpoint; exact budgets unpublished',
                   numpy=np.__version__, numba=numba.__version__)
     fingerprint = hashlib.sha256(json.dumps(dict(config=config, sources=sources), sort_keys=True).encode()).hexdigest()
@@ -154,10 +160,10 @@ def run(args):
     write_json(output / 'source_sha256.json', sources)
     write_json(output / 'fingerprint.json', dict(sha256=fingerprint))
     for name in sources:
-        dest = output / 'source' / 'watermark' / name
+        dest = output / 'source' / name
         dest.parent.mkdir(parents=True, exist_ok=True)
         if not dest.exists():
-            shutil.copy2(ROOT / name, dest)
+            shutil.copy2(ROOT.parent / name, dest)
     pending = []
     for pool in ids:
         for rep in range(repetitions):
